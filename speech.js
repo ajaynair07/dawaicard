@@ -148,7 +148,7 @@
         if (id !== this.run) return;
         if (i >= lines.length) { if (onDone) onDone(); return; }
         const u = new SpeechSynthesisUtterance(lines[i++]);
-        u.lang = pack ? pack.tts : (L === 'hi' ? 'hi-IN' : 'en-IN');
+        u.lang = voice ? voice.lang : (pack ? pack.tts : (L === 'hi' ? 'hi-IN' : 'en-IN'));
         if (voice) u.voice = voice;
         u.rate = 0.9;
         u.onend = next;

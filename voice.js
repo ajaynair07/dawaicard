@@ -95,12 +95,20 @@
     return out;
   };
 
-  // Voices: pick the phone's voice for the chart language
+  // Voices: always prefer an Indian voice, and the most natural-sounding one available.
   DC.TTS.voiceFor = function (L) {
-    const tag = ((DC.LANGS[L] || DC.LANGS.en).tts || 'en-IN').toLowerCase();
-    const base = tag.split('-')[0];
     const norm = (v) => String(v.lang || '').toLowerCase().replace('_', '-');
-    return this.voices.find((v) => norm(v) === tag) || this.voices.find((v) => norm(v).indexOf(base) === 0) ||
-      (L === 'en' ? this.voices.find((v) => norm(v).indexOf('en') === 0) : null) || null;
+    const quality = (v) => (/natural|neural|online|enhanced|premium|wavenet/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+    const best = (list) => list.slice().sort((a, b) => quality(b) - quality(a))[0] || null;
+    const tag = ((DC.LANGS[L] || DC.LANGS.en).tts || 'en-IN').toLowerCase();
+    const exact = this.voices.filter((v) => norm(v) === tag);
+    if (exact.length) return best(exact);
+    if (L === 'en') {
+      // No Indian-English voice: a Hindi voice reads English with a natural Indian accent.
+      const hindi = this.voices.filter((v) => norm(v) === 'hi-in');
+      if (hindi.length) return best(hindi);
+      return best(this.voices.filter((v) => norm(v).indexOf('en') === 0));
+    }
+    return best(this.voices.filter((v) => norm(v).indexOf(tag.split('-')[0]) === 0));
   };
 })(window.DC);
