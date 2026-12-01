@@ -98,7 +98,8 @@
   // Voices: always prefer an Indian voice, and the most natural-sounding one available.
   DC.TTS.voiceFor = function (L) {
     const norm = (v) => String(v.lang || '').toLowerCase().replace('_', '-');
-    const quality = (v) => (/natural|neural|online|enhanced|premium|wavenet/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+    // Privacy first: voices built into the device beat online ones (online voices send the text to the browser maker).
+    const quality = (v) => (v.localService ? 2 : 0) + (/natural|neural|enhanced|premium/i.test(v.name) ? 1 : 0);
     const best = (list) => list.slice().sort((a, b) => quality(b) - quality(a))[0] || null;
     const tag = ((DC.LANGS[L] || DC.LANGS.en).tts || 'en-IN').toLowerCase();
     const exact = this.voices.filter((v) => norm(v) === tag);

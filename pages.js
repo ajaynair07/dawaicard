@@ -119,7 +119,7 @@
           <div class="feature rise" style="--d:2"><div class="f-num">2</div><h3>It reads shorthand with fixed rules</h3><p>"1-0-1" always means one in the morning and one at night. "HS" always means bedtime. The same line always gives the same answer.</p></div>
           <div class="feature rise" style="--d:3"><div class="f-num">3</div><h3>You confirm every medicine</h3><p>A chart cannot be created until each line is ticked as matching the paper. Unclear lines are flagged in plain words.</p></div>
           <div class="feature rise" style="--d:4"><div class="f-num">4</div><h3>The chart lives in the link</h3><p>The medicine list is packed into the part of the link after "#", which browsers never send to a server.</p></div>
-          <div class="feature rise" style="--d:5"><div class="f-num">5</div><h3>The voice is your phone's own</h3><p>Android, iPhone and Chrome read the chart aloud in your parent's language. Nothing is recorded or uploaded.</p></div>
+          <div class="feature rise" style="--d:5"><div class="f-num">5</div><h3>The voice is your phone's own</h3><p>Phones read the chart aloud with their built-in voice, so nothing is uploaded. Some laptop browsers use an online voice instead, which sends the words being read to Google or Microsoft.</p></div>
         </div>
       </section>
       <section class="sec"><span class="eyebrow">What it understands</span><h2 class="display2">Prescription shorthand, decoded</h2><div class="card">${DC.shorthandTable()}</div></section>
@@ -161,10 +161,10 @@
         <div class="grid-2">
           <div class="feature rise" style="--d:1"><div class="f-ico">📱</div><h3>On your phone</h3><p>Charts you make are saved in this browser so you can edit them later. Clearing the browser removes them.</p></div>
           <div class="feature rise" style="--d:2"><div class="f-ico">🔗</div><h3>Inside the link</h3><p>The list travels after the "#" in the link, which browsers never send to a server. Anyone you forward it to can read it, so share it with family only.</p></div>
-          <div class="feature rise" style="--d:3"><div class="f-ico">🔊</div><h3>Voice</h3><p>Spoken by your phone's own text-to-speech. Nothing is recorded or uploaded.</p></div>
+          <div class="feature rise" style="--d:3"><div class="f-ico">🔊</div><h3>Voice</h3><p>Read aloud by the voice built into your phone, so nothing is recorded or uploaded. If a laptop browser has no built-in voice for the language, it may use its own online voice, which sends the words being read out to Google or Microsoft to make the sound.</p></div>
           <div class="feature rise" style="--d:4"><div class="f-ico">📊</div><h3>Anonymous counts</h3><p>We count events like "a chart was made" with the channel the link came from. Never medicine names, never personal details.</p></div>
           <div class="feature rise" style="--d:5"><div class="f-ico">📝</div><h3>Forms</h3><p>Interview and feedback answers are stored only if you choose to send them. Your name is optional.</p></div>
-          <div class="feature rise" style="--d:6"><div class="f-ico">🚫</div><h3>Never</h3><p>No ads, no login, no selling of data, no trackers that follow you around the web.</p></div>
+          <div class="feature rise" style="--d:6"><div class="f-ico">🚫</div><h3>Never</h3><p>No AI service, no ads, no login, no selling of data. Fonts load from Google Fonts and the photo reader's engine from a public code library (jsDelivr); neither receives your medicine list or photo.</p></div>
         </div>
       </section>
       ${DC.contactHTML(false)}
