@@ -175,7 +175,7 @@
     document.title = 'Help · DawaiCard';
     DC.render(`
       ${pageHero('💬', 'Help', 'Stuck somewhere? <span class="hl">Most answers are here.</span>', 'And if not, a real person is one message away.', 'violet')}
-      <section class="sec faq2 big">
+      <section class="sec faq2 faq-page">
         ${(DC.FAQ || []).map((q) => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('')}
         <details><summary>How do I install a voice on Android?</summary><p>Settings → System (or Accessibility) → Text-to-speech output → Google → the settings gear → Install voice data → choose the language.</p></details>
         <details><summary>The doctor changed a dose. What now?</summary><p>Open your chart, tap Edit medicines, change the line, confirm it and send the new link. The chart shows its updated date, so the family can tell which one is current.</p></details>

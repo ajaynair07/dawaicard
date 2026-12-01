@@ -215,18 +215,30 @@
         });
         const parts = DC.splitOcrText(text);
         ocrBar.style.width = '100%';
-        if (!parts.meds.length) {
-          ocrMsg.textContent = "I couldn't find medicine lines in this photo. Try a sharper photo in good light, flat on a table, or type the lines below.";
-          return;
+        const otherHTML = parts.other.length
+          ? '<div class="ocr-other"><b>Other text in the photo</b> <span class="muted small">(not added; tap + if a line is actually a medicine)</span><ul>' +
+            parts.other.map((l, k) => '<li><span>' + esc(l) + '</span><button type="button" class="btn btn-ghost ocr-add" data-k="' + k + '">+ Add</button></li>').join('') + '</ul></div>'
+          : '';
+        const rawHTML = '<details><summary>Show everything the photo reader saw</summary><pre class="answers">' + esc(text.trim() || '(no text found)') + '</pre></details>';
+        if (parts.meds.length) {
+          rx.value = (rx.value.trim() ? rx.value.trim() + '\n' : '') + parts.meds.join('\n');
+          saveDraft();
+          rx.classList.remove('flash');
+          void rx.offsetWidth;
+          rx.classList.add('flash');
+          DC.track('photo_read');
         }
-        rx.value = (rx.value.trim() ? rx.value.trim() + '\n' : '') + parts.meds.join('\n');
-        saveDraft();
-        rx.classList.remove('flash');
-        void rx.offsetWidth;
-        rx.classList.add('flash');
-        ocrMsg.innerHTML = '✅ Found <b>' + parts.meds.length + '</b> medicine line(s) and added them below. Check them, fix anything the photo got wrong, then tap <b>Read the prescription</b>.' +
-          (parts.other.length ? '<details><summary>Other text in the photo (not added)</summary><pre class="answers">' + esc(parts.other.join('\n')) + '</pre></details>' : '');
-        DC.track('photo_read');
+        ocrMsg.innerHTML = (parts.meds.length
+          ? '<p>✅ Read <b>' + parts.meds.length + '</b> medicine line(s) from the photo and added them to the box below:</p><ol class="ocr-lines">' + parts.meds.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ol><p class="muted small">Compare them with the paper and fix anything the photo got wrong, then tap <b>Read the prescription</b>.</p>'
+          : '<p>⚠️ I could not find lines that look like medicines. Try a sharper photo, flat on a table in good light, or add the lines yourself.</p>') + otherHTML + rawHTML;
+        ocrMsg.querySelectorAll('.ocr-add').forEach((b) => b.addEventListener('click', () => {
+          const line = parts.other[Number(b.dataset.k)];
+          rx.value = (rx.value.trim() ? rx.value.trim() + '\n' : '') + line;
+          saveDraft();
+          b.closest('li').classList.add('added');
+          b.textContent = '✓ Added';
+          b.disabled = true;
+        }));
       } catch (e) {
         ocrMsg.textContent = 'Could not read the photo: ' + (e && e.message ? e.message : 'unknown error') + ' You can still type the lines below.';
       } finally {

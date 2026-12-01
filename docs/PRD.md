@@ -95,8 +95,8 @@ P0 means the pilot does not work without it. P1 means it is built and helps, but
 | 10 | P1 | As a parent, I want short courses to show "day 2 of 5" and then "course finished", so that I don't stop an antibiotic early or keep taking it after the course. | Yes | It ranks above pill colours because stopping or over-running a course is a real mistake the chart can prevent. It ranks below printing because it only applies to short courses, not the daily medicines. |
 | 11 | P1 | As a caregiver, I want to set a pill colour for each medicine, so that my parent can match "the pink one at night" even without reading either script. | Yes | It ranks above the language switch because it helps the parent directly. It ranks below course badges because the caregiver has to know and set the colour by hand, so many charts will not have it. |
 | 12 | P1 | As a family member, I want a Hindi/English switch on the parent view, so that a relative who reads English can check the same chart. | Yes | It is last in P1 because the caregiver already picks the language when making the chart, so the switch mainly helps a second reader. |
-| 13 | P2 | As a caregiver, I want to take a photo of the prescription instead of typing, so that making a chart takes less effort. | No | It is the top P2 because typing is the biggest effort in the journey and my best guess for where people drop off. It is not P0 because it needs an AI model that can misread with confidence, and I want real decode data before choosing one. |
-| 14 | P2 | As a caregiver, I want the chart and voice in Marathi, Tamil, Telugu or Bengali, so that a parent who doesn't follow Hindi can use it. | No | It ranks above reminders because language is a hard blocker for a whole group of parents, while missing reminders is a soft one. It ranks below photo reading because each new language needs its own voice check on real phones. |
+| 13 | P2 | As a caregiver, I want to take a photo of the prescription instead of typing, so that making a chart takes less effort. | Yes, shipped on deadline day | I first ranked it P2 because typing is the biggest effort but a model can misread with confidence. I shipped it once I found a way to keep my safety rule: the photo is read on the phone with open-source OCR (Tesseract.js), only the text lines go into the same box, and they pass through the same fixed rules and the same check screen as typed lines. Nothing about the dose is decided by the reader. |
+| 14 | P2 | As a caregiver, I want the chart and voice in Marathi, Tamil, Telugu or Bengali, so that a parent who doesn't follow Hindi can use it. | Yes, 9 languages | It ranks above reminders because language is a hard blocker for a whole group of parents. I built Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam and English. None of the translations has had a native-speaker review yet, so every chart shows English beside each line and a caregiver can catch a bad translation. Native-speaker review of each language is a P0 before scaling. |
 | 15 | P2 | As a parent, I want a reminder at the time of each dose, so that I don't have to remember to open the link. | No | It ranks above caregiver visibility because it helps the parent take the medicine, rather than helping the caregiver watch. It is below languages because reminders need an installed app or a server that knows the schedule, which breaks my "nothing stored" decision, so I want evidence first. |
 | 16 | P2 | As a caregiver, I want to see whether my parent ticked "taken", so that I don't have to call every evening. | No | It ranks above tapering schedules because more families will ask for it. It is near the bottom because it needs a server copy of the parent's activity and probably a login, the two things I have avoided. |
 | 17 | P2 | As a caregiver, I want tapering and alternate-day schedules ("6 times a day for a week, then 4 times"), so that eye-drop and steroid courses come out right. | No | It is last because the caregiver can work around it today by typing each phase as its own line. It still matters, because today such a line can be partly misread (see failure mode 8). |
@@ -118,7 +118,7 @@ P0 means the pilot does not work without it. P1 means it is built and helps, but
 
 - **Suggesting, changing or checking doses.** DawaiCard re-formats what the doctor wrote. It will never say a dose is too high, or that two medicines clash.
 - **Drug interaction checks and generic or brand substitution.** Both are clinical judgements that belong with the doctor or pharmacist.
-- **Reading photos or handwriting.** Not yet. Typing is also how the caregiver checks each line.
+- **Reading messy handwriting.** The photo reader works on printed and neat prescriptions. Handwritten scrawl usually comes out wrong, which is why every line still goes through the check screen.
 - **Weight-based or child doses.** Children's prescriptions need dose maths I am not willing to automate.
 - **Tapering, alternate-day and "stat" schedules.** Not decoded today. The caregiver types each phase as a separate line.
 - **Exact clock times per dose.** The chart uses four times of day, not "6:30 am".
@@ -127,7 +127,7 @@ P0 means the pilot does not work without it. P1 means it is built and helps, but
 - **A caregiver dashboard of the parent's taken ticks.** It needs a server copy of the parent's activity.
 - **Refill reminders, ordering medicines, pharmacy or clinic integrations, ABHA or health-record links.**
 - **Storing prescriptions on a server**, or any analytics that tie events to a person.
-- **Languages beyond Hindi and English.** Planned, not built.
+- **Native-speaker review of the languages.** All nine are built; none has had a native-speaker review yet, so English is shown beside every line meanwhile.
 - **Native Android or iPhone apps.**
 - **Teleconsultation, chat with a doctor, payments and ads.**
 
@@ -339,7 +339,9 @@ Every target below is a target, not a result. Each has a stated basis and a way 
 
 Today the cost per chart is zero. The site is static files on Vercel's free Hobby plan, decoding runs in the browser with no AI or API calls, the voice is the phone's own, and the forms and event counter fit within the free Blob tier for a pilot. Each event is one small serverless call. Vercel's Hobby plan is meant for non-commercial use, which fits a pilot; if DawaiCard ever charged money it would need a paid plan.
 
-If I add AI photo reading later, the cost per chart would be:
+Photo reading follows the same rule. The photo is turned into text on the phone by open-source OCR (Tesseract.js, loaded only when someone taps "Take a photo"), so the cost stays zero and the image is never uploaded. The OCR only produces text lines; those lines go through the same decoder and the same check screen as typed lines.
+
+If I later switch to a cloud AI model for handwriting, the cost per chart would be:
 
 > cost per chart = (input tokens for the image and prompt × input price per token + output tokens × output price per token) × (1 + share of photos that need a retry)
 >
@@ -377,11 +379,11 @@ These are plans with numbers, not results.
 
 **Phase 0, tonight (1 December).** 3 to 5 moderated sessions with people I know who manage a parent's medicines, using their real prescription with the name covered, plus 5 interview responses. Gate to move on: no wrong dose reaches a final chart in any observed session. `[ADD REAL: what happened]`
 
-**Phase 1, week 1 (2 to 8 December).** 20 caregivers through the five channel links. Collect at least 20 real lines for the independent decode test. Fix the as-needed count, add a warning for "then" in a line, and add a count-only event for edits made before confirming. Gate: at least 85% of real lines confirmed without edits, and at least half of the testers send a chart to a parent.
+**Phase 1, week 1 (2 to 8 December).** 20 caregivers through the five channel links. Collect at least 20 real lines for the independent decode test, typed and photographed. The as-needed count and the "then" warning were fixed on deadline day; next is a count-only event for edits made before confirming, and a photo-read accuracy measure (lines kept unchanged after OCR). Gate: at least 85% of real lines confirmed without edits, and at least half of the testers send a chart to a parent.
 
-**Phase 2, weeks 2 to 4.** Up to 100 caregivers. QR codes at 2 chemists. Add one regional language, chosen from interview answers rather than my guess. Day-7 follow-ups for everyone. Gate: at least 3 in 10 caregivers report the parent still using it on day 7.
+**Phase 2, weeks 2 to 4.** Up to 100 caregivers. QR codes at 2 chemists. Native-speaker review of the regional languages that testers actually pick. Day-7 follow-ups for everyone. Gate: at least 3 in 10 caregivers report the parent still using it on day 7.
 
-**Phase 3, after a month.** Decide on photo reading, based on where people drop off. If most drop off at typing, photo reading becomes P0. Decide on reminders, based on whether testers say the problem is knowing the medicine or remembering the time.
+**Phase 3, after a month.** Decide whether handwriting needs a cloud model, based on how often photo lines need fixing. Decide on reminders, based on whether testers say the problem is knowing the medicine or remembering the time.
 
 ---
 

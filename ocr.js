@@ -62,10 +62,15 @@
     }
   };
 
+  // Typical OCR slips in dose patterns: "l-o-l" or "1-O-1" for 1-0-1, "~" for a dash.
+  const fixOcr = (l) => l.replace(/([0-9oOlI|½])\s*[-–—~]+\s*([0-9oOlI|½])\s*[-–—~]+\s*([0-9oOlI|½])(?:\s*[-–—~]+\s*([0-9oOlI|½]))?/g, function () {
+    const parts = Array.prototype.slice.call(arguments, 1, 5).filter((x) => x != null && x !== '');
+    return parts.map((c) => (/[oO]/.test(c) ? '0' : /[lI|]/.test(c) ? '1' : c)).join('-');
+  });
   // Keep lines that look like medicines; the rest (clinic name, address) is shown separately.
   const MED_LIKE = /\b(tab|tabs|tablet|cap|caps|capsule|syp|syr|syrup|susp|inj|injection|drops?|oint|ointment|cream|gel|inhaler)\b|\d\s*[-–—]+\s*\d\s*[-–—]+\s*\d|\b(od|bd|bid|tds|tid|qid|qds|hs|sos|prn)\b|\b\d+\s*(mg|mcg|ml)\b/i;
   DC.splitOcrText = (text) => {
-    const lines = String(text || '').split(/\r?\n/).map((l) => l.replace(/[|¦_]/g, ' ').replace(/\s+/g, ' ').trim()).filter((l) => l.length > 2);
+    const lines = String(text || '').split(/\r?\n/).map((l) => fixOcr(l.replace(/[|¦_]{2,}/g, ' ').replace(/\s+/g, ' ').trim())).filter((l) => l.length > 2);
     return { meds: lines.filter((l) => MED_LIKE.test(l)), other: lines.filter((l) => !MED_LIKE.test(l)) };
   };
 
