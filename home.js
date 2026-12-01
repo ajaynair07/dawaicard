@@ -172,10 +172,10 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Why not just ChatGPT?</span>
-        <h2 class="display2">ChatGPT can read a prescription for you. <span class="hl2">It can't sit with your mother at 9 PM.</span></h2>
+        <span class="eyebrow">Why not just ChatGPT, Claude or any AI tool?</span>
+        <h2 class="display2">AI chatbots can read a prescription for you. <span class="hl2">They can't sit with your mother at 9 PM.</span></h2>
         <div class="compare2 rise" role="table">
-          <div class="c-row c-head" role="row"><span role="columnheader"></span><span role="columnheader">ChatGPT</span><span role="columnheader">Reminder apps</span><span role="columnheader">Paper chart</span><span role="columnheader" class="us">DawaiCard</span></div>
+          <div class="c-row c-head" role="row"><span role="columnheader"></span><span role="columnheader">AI chatbots<small class="c-sub">ChatGPT · Claude · Gemini</small></span><span role="columnheader">Reminder apps</span><span role="columnheader">Paper chart</span><span role="columnheader" class="us">DawaiCard</span></div>
           ${COMPARE.map((r) => '<div class="c-row" role="row"><span role="rowheader">' + esc(r[0]) + '</span>' + r.slice(1).map((cell, j) => '<span role="cell" class="' + (j === 3 ? 'us' : '') + '">' + mark(cell[1]) + esc(cell[0]) + '</span>').join('') + '</div>').join('')}
         </div>
       </section>
