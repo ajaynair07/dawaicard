@@ -209,6 +209,8 @@
     if (med.bedtime && !sched && med.dose[3] === 0) med.dose[3] = c;
 
     if (med.form === 'inj') med.flags.push('inj');
+    if (med.sos) med.each = count || 1;
+    if (/\b(then|taper|tapering|reduce to|followed by)\b/i.test(med.raw)) med.flags.push('taper');
     if (med.form === 'drops' && freq === 'od') {
       med.flags = med.flags.filter((f) => f !== 'od');
       med.flags.push('eye');

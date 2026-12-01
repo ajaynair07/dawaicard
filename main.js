@@ -21,7 +21,9 @@
       const on = !DC.isTaken(DC.CURRENT.key, slot);
       DC.setTaken(DC.CURRENT.key, slot, on);
       if (on) DC.track('dose_taken');
+      DC.justTaken = on ? slot : null;
       if (DC.CURRENT.redraw) DC.CURRENT.redraw();
+      DC.justTaken = null;
       return;
     }
     if (b.classList.contains('speaking')) { DC.TTS.stop(); resetSpeaking(); return; }
@@ -59,7 +61,10 @@
     DC.CURRENT = null;
       (DC.demoTimers || []).forEach(clearTimeout);
       DC.demoTimers = [];
-    const parts = (location.hash || '#/').slice(1).split('/');
+      if (DC.storyStop) { DC.storyStop(); DC.storyStop = null; }
+      const raw = (location.hash || '#/').slice(1);
+      const anchor = (raw.match(/#([\w-]+)$/) || [])[1] || '';
+      const parts = raw.replace(/#[\w-]+$/, '').split('/');
     const page = parts[1] || '';
     const arg = parts.slice(2).join('/');
     document.body.setAttribute('data-page', page || 'home');
@@ -71,6 +76,7 @@
       case 'c': DC.viewShared(arg, false); break;
       case 'sample': DC.viewShared('', true); break;
       case 'how': DC.viewHow(); break;
+        case 'mission': DC.viewMission(); break;
       case 'safety': DC.viewSafety(); break;
       case 'privacy': DC.viewPrivacy(); break;
       case 'help': DC.viewHelp(); break;
@@ -78,10 +84,14 @@
       case 'responses': DC.viewResponses(); break;
       default: DC.viewHome();
     }
-    window.scrollTo(0, 0);
+      const target = anchor && document.getElementById(anchor);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo(0, 0);
   }
 
   window.addEventListener('hashchange', route);
   DC.TTS.init();
+  if (DC.renderFooter) DC.renderFooter();
+  if (DC.renderFab) DC.renderFab();
   route();
 })(window.DC);

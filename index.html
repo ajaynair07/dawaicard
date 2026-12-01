@@ -10,25 +10,35 @@
   <meta property="og:description" content="Prescription to picture chart and Hindi voice note for your parents, in 2 minutes.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="ui.css">
 </head>
 <body>
+  <a class="skip" href="#app">Skip to content</a>
   <header class="topbar no-print">
-    <a href="#/" class="brand"><span class="logo" aria-hidden="true">💊</span> DawaiCard</a>
-    <nav><a href="#/how">How it works</a><a href="#/feedback">Feedback</a><button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Light / dark mode">🌙</button></nav>
+    <a href="#/" class="brand"><span class="logo-pill" aria-hidden="true"></span> DawaiCard</a>
+    <nav><a class="hide-sm" href="#/how">How it works</a><a class="hide-sm" href="#/mission">Mission</a><a class="hide-sm" href="#/help">Help</a><a class="nav-cta" href="#/new">Make a chart</a><button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Light / dark mode">🌙</button></nav>
   </header>
-  <main id="app" aria-live="polite">
+  <main id="app" tabindex="-1">
     <noscript><p>DawaiCard needs JavaScript to run.</p></noscript>
   </main>
-  <footer class="foot no-print">
-    <div class="foot-brand"><span aria-hidden="true">💊</span> DawaiCard <span class="muted">· दवाई का चार्ट, आवाज़ में</span></div>
-    <nav class="foot-links" aria-label="Footer"><a href="#/how">How it works</a><a href="#/safety">Safety</a><a href="#/privacy">Privacy</a><a href="#/help">Help</a><a href="#/feedback">Contact</a><span>Made in India</span></nav>
-  </footer>
+  <footer id="site-foot" class="no-print"></footer>
+  <a id="wa-fab" class="wa-fab no-print" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"></a>
   <script src="core.js"></script>
+  <script src="i18n.js"></script>
   <script src="parser.js"></script>
   <script src="speech.js"></script>
+  <script src="voice.js"></script>
   <script src="views.js"></script>
   <script src="chart.js"></script>
+  <script src="parent.js"></script>
+  <script src="pages.js"></script>
+  <script src="home.js"></script>
+  <script src="story.js"></script>
+  <script src="ocr.js"></script>
   <script src="forms.js"></script>
   <script src="main.js"></script>
 </body>

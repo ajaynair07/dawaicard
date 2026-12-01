@@ -65,6 +65,7 @@
     });
     cycle();
   }
+  DC.runDemo = runDemo;
 
   DC.viewHome = function () {
     document.title = 'DawaiCard · medicine chart and Hindi voice note for your parents';
@@ -129,7 +130,7 @@
   DC.viewNew = function () {
     document.title = 'Make a chart · DawaiCard';
     const d = DC.store.get('draft', null) || {};
-    let lang = d.lang === 'en' ? 'en' : 'hi';
+    let lang = DC.langOk(d.lang) ? d.lang : 'hi';
     DC.render(`
       ${DC.steps(1)}
       <h1>Who is this chart for?</h1>
@@ -137,9 +138,20 @@
       <label for="who">Or type a name</label>
       <input id="who" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Maa, Papa, Nani" value="${esc(d.who || '')}">
       <label>Chart and voice language</label>
-      <div class="seg" id="lang">
-        <button type="button" data-lang="hi" aria-pressed="${lang === 'hi'}">हिंदी</button>
-        <button type="button" data-lang="en" aria-pressed="${lang === 'en'}">English</button>
+      <div class="lang-tiles" id="lang">${DC.LANG_ORDER.map((k) => '<button type="button" data-lang="' + k + '" aria-pressed="' + (lang === k) + '"><b lang="' + k + '">' + esc(DC.LANGS[k].name) + '</b><small>' + esc(DC.LANGS[k].en) + '</small></button>').join('')}</div>
+      <p class="muted small">Every chart also shows English beside each line, so you can double-check the meaning.</p>
+      <div class="card ocr-card">
+        <div class="ocr-head"><span class="ocr-ico" aria-hidden="true">📷</span><div><b>Have the paper? Read it from a photo.</b><div class="muted small">Works best with printed or neat prescriptions. The photo is read on your phone and never uploaded.</div></div></div>
+        <div class="row">
+          <label class="btn btn-secondary file-btn">📷 Take a photo<input type="file" accept="image/*" capture="environment" id="ocr-cam" class="sr-only"></label>
+          <label class="btn btn-secondary file-btn">🖼️ Choose a photo<input type="file" accept="image/*" id="ocr-file" class="sr-only"></label>
+          <button type="button" class="btn btn-ghost" id="ocr-sample">Try a sample photo</button>
+        </div>
+        <div class="ocr-status" id="ocr-status" hidden>
+          <img id="ocr-preview" alt="Your prescription photo" hidden>
+          <div class="ocr-prog" aria-hidden="true"><i id="ocr-bar"></i></div>
+          <div id="ocr-msg" role="status"></div>
+        </div>
       </div>
       <label for="rx">Medicines, one per line, exactly as written on the prescription</label>
       <textarea id="rx" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(DC.SAMPLE_TEXT)}">${esc(d.text || '')}</textarea>
@@ -179,6 +191,63 @@
       saveDraft();
     });
     document.getElementById('clear-rx').addEventListener('click', () => { rx.value = ''; rx.focus(); saveDraft(); });
+
+    // Photo of the prescription → lines in the box above (read on the phone with Tesseract.js)
+    const ocrStatus = document.getElementById('ocr-status');
+    const ocrMsg = document.getElementById('ocr-msg');
+    const ocrBar = document.getElementById('ocr-bar');
+    const ocrPreview = document.getElementById('ocr-preview');
+    let ocrBusy = false;
+    const runOcr = async (source, previewUrl) => {
+      if (ocrBusy) return;
+      ocrBusy = true;
+      ocrStatus.hidden = false;
+      ocrPreview.hidden = !previewUrl;
+      if (previewUrl) ocrPreview.src = previewUrl;
+      ocrBar.style.width = '4%';
+      ocrMsg.textContent = 'Getting the photo reader ready. The first time takes about 10 seconds…';
+      try {
+        const text = await DC.ocrImage(source, (status, p) => {
+          const reading = /recogniz/i.test(status);
+          ocrBar.style.width = (reading ? 30 + Math.round(p * 70) : Math.max(4, Math.round(p * 30))) + '%';
+          ocrMsg.textContent = reading ? 'Reading the prescription… ' + Math.round(p * 100) + '%' : 'Getting the photo reader ready…';
+        });
+        const parts = DC.splitOcrText(text);
+        ocrBar.style.width = '100%';
+        if (!parts.meds.length) {
+          ocrMsg.textContent = "I couldn't find medicine lines in this photo. Try a sharper photo in good light, flat on a table, or type the lines below.";
+          return;
+        }
+        rx.value = (rx.value.trim() ? rx.value.trim() + '\n' : '') + parts.meds.join('\n');
+        saveDraft();
+        rx.classList.remove('flash');
+        void rx.offsetWidth;
+        rx.classList.add('flash');
+        ocrMsg.innerHTML = '✅ Found <b>' + parts.meds.length + '</b> medicine line(s) and added them below. Check them, fix anything the photo got wrong, then tap <b>Read the prescription</b>.' +
+          (parts.other.length ? '<details><summary>Other text in the photo (not added)</summary><pre class="answers">' + esc(parts.other.join('\n')) + '</pre></details>' : '');
+        DC.track('photo_read');
+      } catch (e) {
+        ocrMsg.textContent = 'Could not read the photo: ' + (e && e.message ? e.message : 'unknown error') + ' You can still type the lines below.';
+      } finally {
+        ocrBusy = false;
+      }
+    };
+    const onFile = async (input) => {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      try {
+        const img = await DC.fileToImage(f);
+        runOcr(DC.prepareForOcr(img), img.src);
+      } catch (e) { ocrStatus.hidden = false; ocrMsg.textContent = 'Could not open the photo: ' + e.message; }
+      input.value = '';
+    };
+    document.getElementById('ocr-cam').addEventListener('change', (e) => onFile(e.target));
+    document.getElementById('ocr-file').addEventListener('change', (e) => onFile(e.target));
+    document.getElementById('ocr-sample').addEventListener('click', () => {
+      const c = DC.samplePrescriptionCanvas();
+      if (!whoEl.value.trim()) { whoEl.value = 'माँ'; syncChips(); }
+      runOcr(c, c.toDataURL('image/jpeg', 0.85));
+    });
     document.getElementById('read-rx').addEventListener('click', () => {
       const parsed = DC.parsePrescription(rx.value);
       if (!parsed.meds.length) {
@@ -194,8 +263,9 @@
 
   // ---------- step 2: check each medicine ----------
   const FOOD_OPTS = [['before', 'Before food'], ['after', 'After food'], ['empty', 'Empty stomach'], ['with', 'With food'], ['', 'Not mentioned']];
+  let readLang = 'hi';
   const confirmLabel = (m) => (m.confirmed ? '✓ Matches the prescription' : 'Tap when this matches the prescription');
-  const readbackHTML = (m) => '<div>' + esc(DC.summary(m, 'en')) + '</div><div lang="hi">' + esc(DC.summary(m, 'hi')) + '</div>';
+  const readbackHTML = (m) => '<div>' + esc(DC.summary(m, 'en')) + '</div>' + (readLang !== 'en' ? '<div lang="' + readLang + '">' + esc(DC.summary(m, readLang)) + '</div>' : '');
   const warnsHTML = (m) => DC.warningsFor(m).map((w) => '<div class="warn">⚠️ ' + esc(w) + '</div>').join('');
 
   function medCard(m, i) {
@@ -215,11 +285,13 @@
       ${showAmount ? '<label for="amt-' + i + '">Amount each time (optional)</label><input id="amt-' + i + '" type="text" data-f="amount" maxlength="20" autocomplete="off" placeholder="e.g. 10 ml, 2 drops, 2 puffs" value="' + esc(m.amount) + '">' : ''}
       <label>Food</label>
       <div class="seg">${FOOD_OPTS.map((o) => '<button type="button" data-act="food" data-v="' + o[0] + '" aria-pressed="' + (m.food === o[0]) + '">' + o[1] + '</button>').join('')}</div>
+      <details class="more"${m.sos || m.weekly || m.color ? ' open' : ''}><summary>More options: bedtime, only when needed, weekly, days, pill colour</summary>
       <div class="checks">
         <label class="check"><input type="checkbox" data-f="bedtime"${m.bedtime ? ' checked' : ''}> At bedtime (HS)</label>
         <label class="check"><input type="checkbox" data-f="sos"${m.sos ? ' checked' : ''}> Only when needed (SOS)</label>
         <label class="check"><input type="checkbox" data-f="weekly"${m.weekly ? ' checked' : ''}> Once a week</label>
       </div>
+      ${m.sos ? '<label>How many each time?</label><div class="stepper solo"><button type="button" data-act="each-dec" aria-label="Fewer each time">−</button><output>' + esc(DC.fmtNum(m.each || 1)) + '</output><button type="button" data-act="each-inc" aria-label="More each time">+</button></div>' : ''}
       ${m.sos ? '<label for="sos-' + i + '">When should it be taken?</label><input id="sos-' + i + '" type="text" data-f="sosNote" maxlength="60" autocomplete="off" placeholder="e.g. fever, pain" value="' + esc(m.sosNote) + '">' : ''}
       ${m.weekly ? '<label for="day-' + i + '">Which day?</label><select id="day-' + i + '" data-f="weekDay"><option value="">Not mentioned</option>' + Object.keys(DC.DAYS).map((k) => '<option value="' + k + '"' + (m.weekDay === k ? ' selected' : '') + '>' + DC.DAYS[k].en + '</option>').join('') + '</select>' : ''}
       <label for="days-${i}">For how many days?</label>
@@ -230,6 +302,7 @@
           const c = DC.COLORS.find((x) => x.k === k);
           return '<button type="button" class="swatch' + (k ? '' : ' none') + '" data-act="color" data-v="' + k + '" aria-pressed="' + (m.color === k) + '" aria-label="' + (k || 'No colour') + '"' + (c ? ' style="background:' + c.css + '"' : '') + '></button>';
         }).join('')}</div>
+      </details>
       </details>
       <div class="warns">${warnsHTML(m)}</div>
       <div class="readback">${readbackHTML(m)}</div>
@@ -245,7 +318,7 @@
 
   const cleanMed = (m) => ({
     raw: m.raw || '', name: String(m.name || '').trim(), form: m.form, dose: m.dose.slice(0, 4), unitDose: !!m.unitDose,
-    food: m.food || '', days: m.ongoing ? null : (m.days || null), ongoing: !!m.ongoing, sos: !!m.sos,
+    food: m.food || '', days: m.ongoing ? null : (m.days || null), ongoing: !!m.ongoing, sos: !!m.sos, each: m.each || 1,
     sosNote: String(m.sosNote || '').trim(), bedtime: !!m.bedtime, weekly: !!m.weekly, weekDay: m.weekDay || '',
     color: m.color || '', amount: String(m.amount || '').trim(), flags: [], confirmed: true
   });
@@ -253,6 +326,7 @@
   DC.viewConfirm = function () {
     const d = DC.store.get('draft', null);
     if (!d || !Array.isArray(d.meds)) { location.hash = '#/new'; return; }
+    readLang = DC.langOk(d.lang) ? d.lang : 'hi';
     document.title = 'Check medicines · DawaiCard';
     DC.render(`
       ${DC.steps(2)}
@@ -306,6 +380,7 @@
           m.dose[j] = act === 'inc' ? stepUp(m.dose[j], m.unitDose) : stepDown(m.dose[j], m.unitDose);
           m.flags = (m.flags || []).filter((f) => f !== 'od');
         }
+        if (act === 'each-inc' || act === 'each-dec') m.each = Math.max(0.5, act === 'each-inc' ? stepUp(m.each || 1, false) : stepDown(m.each || 1, false));
         if (act === 'food') m.food = b.dataset.v;
         if (act === 'color') m.color = b.dataset.v;
         m.confirmed = false;

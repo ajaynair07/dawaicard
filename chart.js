@@ -178,7 +178,7 @@
       document.title = (L === 'hi' ? (chart.who || 'आप') + ' की दवाई' : 'Medicines') + ' · DawaiCard';
       DC.render(
         (isSample ? '<div class="note no-print">This is a sample chart for "माँ". <a href="#/new">Make one for your parent →</a></div>' : '') +
-        '<div class="seg no-print lang-toggle" id="view-lang"><button type="button" data-lang="hi" aria-pressed="' + (L === 'hi') + '">हिंदी</button><button type="button" data-lang="en" aria-pressed="' + (L === 'en') + '">English</button></div>' +
+        '<div class="seg no-print lang-toggle" id="view-lang">' + [chart.lang === 'en' ? 'hi' : chart.lang, 'en'].map((k) => '<button type="button" data-lang="' + k + '" aria-pressed="' + (L === k) + '" lang="' + k + '">' + DC.esc(DC.LANGS && DC.LANGS[k] ? DC.LANGS[k].name : k) + '</button>').join('') + '</div>' +
         DC.chartHTML(chart, { mode: 'parent', lang: L, key }) +
         '<p class="muted no-print">Made with DawaiCard. <a href="#/">Make a chart for your parents</a></p>');
       document.getElementById('view-lang').addEventListener('click', (e) => {

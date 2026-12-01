@@ -4,7 +4,7 @@ import { put } from '@vercel/blob';
 
 const EVENTS = new Set([
   'home_view', 'chart_created', 'chart_edited', 'share_whatsapp', 'link_copied', 'printed',
-  'parent_open', 'sample_open', 'voice_play', 'dose_taken', 'interview_sent', 'feedback_sent'
+  'parent_open', 'sample_open', 'voice_play', 'dose_taken', 'interview_sent', 'feedback_sent', 'story_play', 'photo_read'
 ]);
 
 export default async function handler(req, res) {

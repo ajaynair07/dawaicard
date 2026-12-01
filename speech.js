@@ -139,15 +139,16 @@
       const id = ++this.run;
       synth.cancel();
       const voice = this.voiceFor(L);
-      if (L === 'hi' && !voice && this.voices.length) {
-        DC.toast('Hindi voice not found on this phone. Android: Settings → Text-to-speech → install Hindi.');
+      const pack = (DC.LANGS && DC.LANGS[L]) || null;
+      if (L !== 'en' && !voice && this.voices.length) {
+        DC.toast((pack ? pack.en : 'This') + ' voice is not installed on this phone. Android: Settings → Text-to-speech → Google → install it.');
       }
       let i = 0;
       const next = () => {
         if (id !== this.run) return;
         if (i >= lines.length) { if (onDone) onDone(); return; }
         const u = new SpeechSynthesisUtterance(lines[i++]);
-        u.lang = L === 'hi' ? 'hi-IN' : 'en-IN';
+        u.lang = pack ? pack.tts : (L === 'hi' ? 'hi-IN' : 'en-IN');
         if (voice) u.voice = voice;
         u.rate = 0.9;
         u.onend = next;

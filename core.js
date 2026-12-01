@@ -6,15 +6,23 @@ window.DC = window.DC || {};
   'use strict';
 
   DC.CONFIG = {
-    // Optional: WhatsApp number (country code + number, digits only) that receives
-    // form answers when the online response store is not set up. '' = tester picks a contact.
-    feedbackWhatsApp: '',
-    // Optional: YouTube video ID of your own 60-second demo (the part after "v=").
-    // When set, the home page embeds it above the animated example.
+    // Contact channels shown in the Contact section, footer and the floating WhatsApp button
+    whatsapp: '918892348892',
+    phone: '+918892348892',
+    phoneLabel: '+91 88923 48892',
+    email: 'ajaynair1897@gmail.com',
+    instagram: 'ajaynair001',
+    facebook: 'ajaynair001',
+    // WhatsApp number that receives form answers when the online response store is not set up
+    feedbackWhatsApp: '918892348892',
+    // Optional: YouTube video ID of a recorded demo (the part after "v="); embedded above the story player
     demoVideoId: '',
-    // Optional: two lines, in your own words, on why you built this. Shown on the home page when set.
-    founderNote: '',
-    founderName: 'Ajay'
+    founderName: 'Ajay',
+    founderRole: 'Founder & Chief of Everything · Caregiver · AI Frontier Product Builder',
+    founderPhoto: 'assets/ajay.jpg',
+    founderNote: "I wanted my parents to stay independent, stay healthy and never feel like they're a burden. I wanted to know every dose was taken, even when I'm miles away. When no app felt simple enough for them, I stopped waiting and started building!!",
+    tagline: 'Dawai ka time, hamesha sahi time.',
+    taglineHi: 'दवाई का टाइम, हमेशा सही टाइम।'
   };
 
   DC.SLOTS = [
@@ -77,7 +85,8 @@ window.DC = window.DC || {};
     timing: "I couldn't tell when to take this. Set Morning / Afternoon / Evening / Night below, or tick 'Only when needed'.",
     od: "The prescription says once a day but not when. I've put it in the morning. Change it if the doctor said a different time.",
     inj: 'This is an injection. Check the units and the timing against the prescription very carefully.',
-    eye: "For eye drops, OD / OS / OU can mean right eye / left eye / both eyes, not 'once a day'. Check the prescription."
+    eye: "For eye drops, OD / OS / OU can mean right eye / left eye / both eyes, not 'once a day'. Check the prescription.",
+    taper: "This line changes the dose over time (it says 'then'). DawaiCard shows one schedule per line, so split it into one line for each period."
   };
 
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -136,7 +145,7 @@ window.DC = window.DC || {};
 
   DC.newMed = () => ({
     raw: '', name: '', form: 'tab', dose: [0, 0, 0, 0], unitDose: false, food: '', days: null, ongoing: false,
-    sos: false, sosNote: '', bedtime: false, weekly: false, weekDay: '', color: '', amount: '', flags: [], confirmed: false
+    sos: false, each: 1, sosNote: '', bedtime: false, weekly: false, weekDay: '', color: '', amount: '', flags: [], confirmed: false
   });
 
   DC.hasTiming = (m) => m.sos || m.dose.some((x) => x > 0);
@@ -172,7 +181,7 @@ window.DC = window.DC || {};
     return {
       v: 1, w: c.who, l: c.lang, u: c.updated, c: c.created,
       m: c.meds.map((m) => [m.name, m.form, m.dose, m.food, m.days, m.ongoing ? 1 : 0, m.sos ? 1 : 0, m.sosNote,
-        m.bedtime ? 1 : 0, m.color, m.amount, m.weekly ? 1 : 0, m.weekDay, m.unitDose ? 1 : 0])
+        m.bedtime ? 1 : 0, m.color, m.amount, m.weekly ? 1 : 0, m.weekDay, m.unitDose ? 1 : 0, m.each || 1])
     };
   }
 
@@ -195,7 +204,7 @@ window.DC = window.DC || {};
           raw: '', name: str(a[0], 80), form: has(DC.FORMS, a[1]) ? a[1] : 'other', dose, unitDose,
           food: has(DC.FOOD, a[3]) ? a[3] : '',
           days: Number(a[4]) > 0 ? Math.min(365, Math.round(Number(a[4]))) : null,
-          ongoing: !!a[5], sos: !!a[6], sosNote: str(a[7], 60), bedtime: !!a[8],
+          ongoing: !!a[5], sos: !!a[6], each: Number(a[14]) > 0 && Number(a[14]) <= 10 ? Number(a[14]) : 1, sosNote: str(a[7], 60), bedtime: !!a[8],
           color: DC.COLORS.some((c) => c.k === a[9]) ? a[9] : '',
           amount: str(a[10], 20), weekly: !!a[11], weekDay: has(DC.DAYS, a[12]) ? a[12] : '',
           flags: [], confirmed: true
