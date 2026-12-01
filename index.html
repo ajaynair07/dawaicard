@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DawaiCard · medicine chart and Hindi voice note for your parents</title>
+  <meta name="description" content="Turn the doctor's prescription into a picture chart and a Hindi voice note your parent can follow. Free, no login, no app for your parent.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="DawaiCard · दवाई का चार्ट, आवाज़ में">
+  <meta property="og:description" content="Prescription to picture chart and Hindi voice note for your parents, in 2 minutes.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a href="#/" class="brand"><span class="logo" aria-hidden="true">💊</span> DawaiCard</a>
+    <nav><a href="#/how">How it works</a><a href="#/feedback">Feedback</a><button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Light / dark mode">🌙</button></nav>
+  </header>
+  <main id="app" aria-live="polite">
+    <noscript><p>DawaiCard needs JavaScript to run.</p></noscript>
+  </main>
+  <footer class="foot no-print">
+    <div class="foot-brand"><span aria-hidden="true">💊</span> DawaiCard <span class="muted">· दवाई का चार्ट, आवाज़ में</span></div>
+    <nav class="foot-links" aria-label="Footer"><a href="#/how">How it works</a><a href="#/safety">Safety</a><a href="#/privacy">Privacy</a><a href="#/help">Help</a><a href="#/feedback">Contact</a><span>Made in India</span></nav>
+  </footer>
+  <script src="core.js"></script>
+  <script src="parser.js"></script>
+  <script src="speech.js"></script>
+  <script src="views.js"></script>
+  <script src="chart.js"></script>
+  <script src="forms.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

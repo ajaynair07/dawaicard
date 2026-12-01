@@ -1,0 +1,11 @@
+{
+  "name": "dawaicard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns a doctor's prescription into a picture chart and a Hindi voice note for elderly parents, shared as a WhatsApp link.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@vercel/blob": "^1.0.0"
+  }
+}

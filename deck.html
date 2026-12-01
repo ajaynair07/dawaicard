@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DawaiCard · Pitch deck · HelloPM Buildathon</title>
+  <meta name="description" content="DawaiCard pitch deck: the doctor's prescription as a picture chart and a Hindi voice note your parent can follow.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<main class="stage" id="stage">
+
+<!-- 1. Title -->
+<section class="slide s-title" aria-label="1. DawaiCard">
+  <div class="title-grid">
+    <div class="title-text">
+      <p class="tag">Free · no login · no app for your parent</p>
+      <h1 class="logo"><span class="logo-mark" aria-hidden="true">💊</span>DawaiCard</h1>
+      <p class="hi-line" lang="hi">दवाई का चार्ट, आवाज़ में</p>
+      <p class="oneliner">The doctor's prescription, as a picture chart and a Hindi voice note your parent can follow.</p>
+      <div class="links">
+        <a class="link-chip" href="https://dawaicard.vercel.app"><b>Live</b>https://dawaicard.vercel.app</a>
+        <a class="link-chip" href="https://github.com/ajaynair07/dawaicard"><b>Code</b>https://github.com/ajaynair07/dawaicard</a>
+      </div>
+      <p class="byline">Ajay · HelloPM Buildathon · Cohort 53</p>
+    </div>
+    <div class="title-art deco" aria-hidden="true">
+      <span class="cap c1"></span>
+      <span class="cap alt c4"></span>
+      <span class="float-card" lang="hi"><span>🌙</span> अभी: रात की दवाई</span>
+      <span class="float-play" lang="hi">▶ सुनिए</span>
+      <span class="cap alt c2"></span>
+      <span class="cap soft c3"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Meet the user -->
+<section class="slide s-user" aria-label="2. Meet the user">
+  <div class="kicker">Meet the user <span class="persona">✎ Persona, replace with your tester's story</span></div>
+  <h1>Meet Neha, 34, in Pune.</h1>
+  <div class="story">
+    <ol class="beats">
+      <li><span class="ico">👵</span><p>Her mother, 67, lives in Indore and takes 5 medicines a day.</p></li>
+      <li><span class="ico">🩺</span><p>Last month the doctor changed the timing of two of them.</p></li>
+      <li><span class="ico">📞</span><p>Neha explained it on a phone call; two days later her mother was still taking the old one at night.</p></li>
+      <li><span class="ico">✍️</span><p>Today Neha writes the list by hand and calls every evening.</p></li>
+    </ol>
+    <div class="after">
+      <p class="after-h">Then she opens DawaiCard.</p>
+      <p>She types the prescription, checks each line, and sends a WhatsApp link. Two minutes later her mother taps ▶ and hears it in Hindi.</p>
+      <div class="wa-bubble" lang="hi">माँ 🙏<br>आपकी दवाइयों का चार्ट 👇<br>लिंक खोलिए और ▶ सुनिए दबाइए।<span class="wa-link">dawaicard.vercel.app/…#/c/…</span><span class="wa-time">✓✓</span></div>
+    </div>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>2 / 11</span></footer>
+</section>
+
+<!-- 3. The problem -->
+<section class="slide dark s-problem" aria-label="3. The problem">
+  <span class="deco corner-cap cap navy" aria-hidden="true"></span>
+  <div class="kicker">The problem, in one picture</div>
+  <h1>What the doctor wrote vs what she needs</h1>
+  <div class="vs">
+    <div class="rx-paper">
+      <div class="rx-head">℞</div>
+      <p class="rx-line">Tab Telma 40 &nbsp;1-0-1 &nbsp;PC &nbsp;× 30 days</p>
+      <p class="rx-line">Atorva 10 &nbsp;HS</p>
+      <p class="rx-line">Dolo 650 &nbsp;SOS</p>
+      <div class="qs"><span>1-0-1 ?</span><span>PC ?</span><span>HS ?</span><span>SOS ?</span></div>
+    </div>
+    <div class="vs-arrow" aria-hidden="true">→</div>
+    <ul class="needs">
+      <li><span class="ico">⏰</span><div><b lang="hi">अभी क्या लेना है</b><span>What to take now</span></div></li>
+      <li><span class="ico">🗣️</span><div><b lang="hi">अपनी भाषा में</b><span>In her own language</span></div></li>
+      <li><span class="ico"><i class="pill-sw"></i></span><div><b lang="hi">वही गोली जो वो पहचानती हैं</b><span>The pill she recognises</span></div></li>
+    </ul>
+  </div>
+  <p class="problem"><b>The problem:</b> A son or daughter who manages a parent's medicines can't make sure the parent takes them right, because the prescription is in English shorthand the parent can't read.</p>
+  <footer class="sf"><span>💊 DawaiCard</span><span>3 / 11</span></footer>
+</section>
+
+<!-- 4. Today -->
+<section class="slide s-today" aria-label="4. What families do today">
+  <span class="deco corner-cap cap" aria-hidden="true"></span>
+  <div class="kicker">What families do today</div>
+  <h1>Today's options, and why they fall short</h1>
+  <div class="opts">
+    <article class="opt"><span class="ico">🤖</span><h3>ChatGPT</h3>
+      <p class="good">Helps the caregiver</p><p class="bad">The parent never opens it</p><p class="bad">Can misread shorthand and sound sure</p><p class="bad">The answer lives in a chat</p></article>
+    <article class="opt"><span class="ico">⏰</span><h3>Reminder apps</h3>
+      <p class="good">Ring on time</p><p class="bad">The parent must install one</p><p class="bad">English screens she can't read</p></article>
+    <article class="opt"><span class="ico">✍️</span><h3>Handwritten chart + a daily call</h3>
+      <p class="good">In her language</p><p class="bad">No voice</p><p class="bad">Goes stale when a dose changes</p></article>
+    <article class="opt"><span class="ico">🏪</span><h3>The chemist explains</h3>
+      <p class="good">Clear at the counter</p><p class="bad">Forgotten by evening</p></article>
+  </div>
+  <p class="takeaway">Missing: <b>the right pill, in her language, at the hour she takes it</b>, without a phone call.</p>
+  <footer class="sf"><span>💊 DawaiCard</span><span>4 / 11</span></footer>
+</section>
+
+<!-- 5. The journey -->
+<section class="slide s-journey" aria-label="5. The one journey">
+  <div class="j-wrap">
+    <div class="j-left">
+      <div class="kicker">The one journey</div>
+      <h1>One journey, three screens</h1>
+      <ol class="steps3">
+        <li><span class="n">1</span><h3>Type it as written</h3>
+          <div class="mini-rx">Tab Telma 40 1-0-1 PC x 30 days<br>Atorva 10 HS<span class="caret"></span></div></li>
+        <li><span class="n">2</span><h3>Check every line</h3>
+          <div class="mini-card"><b>Telma 40</b><span>☀️ 1 · 🌙 1 · after food · 30 days</span><span class="mini-ok">✓ Matches the prescription</span></div>
+          <p class="note">Nothing reaches the chart until the caregiver taps it.</p></li>
+        <li><span class="n">3</span><h3>Send on WhatsApp</h3>
+          <div class="mini-wa">Send on WhatsApp</div>
+          <p class="note">The parent just taps a link. No app, no login.</p></li>
+      </ol>
+      <div class="gets">
+        <p class="gets-h">What the parent sees</p>
+        <ul class="chips">
+          <li>🌙 “Now” card for this time of day</li>
+          <li><span lang="hi">▶ सुनिए</span> Hindi voice</li>
+          <li><span lang="hi">“दवाई ले ली?”</span> tick</li>
+          <li><i class="dot py"></i><i class="dot pw"></i> Pill colours</li>
+          <li>“day 2 of 5” course badge</li>
+          <li>🖨️ Printable fridge chart</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phone" role="img" aria-label="Parent view on a phone: Now, night medicines, two pills and a Listen button">
+      <div class="phone-screen" lang="hi">
+        <div class="ph-status"><span>9:05</span><span class="ph-notch"></span><span>▮▮▮ ▭</span></div>
+        <div class="ph-bar">💊 DawaiCard</div>
+        <div class="ph-body">
+          <div class="ph-title">माँ की दवाई</div>
+          <div class="ph-upd">अपडेट: 30 Nov</div>
+          <section class="ph-slot now">
+            <div class="ph-slot-h"><span class="ico">🌙</span><div>अभी: रात की दवाई<small>Night</small></div></div>
+            <div class="ph-row"><span class="ph-count">1</span><span class="ph-pill pw"></span><div><b>Telma 40</b><small>गोली · सफ़ेद</small><div><span class="bdg food">🍽️ खाने के बाद</span><span class="bdg days">दिन 2/30</span></div></div></div>
+            <div class="ph-row"><span class="ph-count">1</span><span class="ph-pill py"></span><div><b>Atorva 10</b><small>गोली · पीली</small><div><span class="bdg bed">🛏️ सोने से पहले</span></div></div></div>
+            <div class="ph-btns"><span class="ph-btn listen">▶ सुनिए</span><span class="ph-btn">दवाई ले ली? यहाँ दबाइए</span></div>
+          </section>
+          <div class="ph-all">▶ पूरा दिन सुनिए</div>
+          <section class="ph-slot">
+            <div class="ph-slot-h"><span class="ico">☀️</span><div>सुबह की दवाई<small>Morning</small></div></div>
+            <div class="ph-row"><span class="ph-count">1</span><span class="ph-pill pw"></span><div><b>Telma 40</b><small>गोली · सफ़ेद</small></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>5 / 11</span></footer>
+</section>
+
+<!-- 6. How it works -->
+<section class="slide s-how" aria-label="6. How it works">
+  <span class="deco corner-cap cap" aria-hidden="true"></span>
+  <div class="kicker">How it works</div>
+  <h1>No AI in the dose path. Here's how.</h1>
+  <ol class="flow">
+    <li><span class="ico">📏</span><h3>Fixed rules decode each line</h3>
+      <p>Same line in, same chart out, every time.</p>
+      <div class="codes"><code>1-0-1</code><code>OD</code><code>BD</code><code>TDS</code><code>HS</code><code>SOS</code><code>AC / PC</code><code>khane ke baad</code><code>10 units</code></div></li>
+    <li><span class="ico">✅</span><h3>A person confirms</h3>
+      <p>The caregiver checks each card against the paper. Only cards marked “Matches the prescription” reach the chart.</p></li>
+    <li><span class="ico">🔗</span><h3>The chart travels in the link</h3>
+      <p>It sits after the “#”, which browsers never send to a server. No medicine data on any server.</p></li>
+    <li><span class="ico">🔊</span><h3>The phone reads it aloud</h3>
+      <p>The phone's own text-to-speech. Free and private.</p></li>
+  </ol>
+  <div class="urlbar"><span class="u1">dawaicard.vercel.app/?utm_source=whatsapp</span><span class="u2">#/c/‹the whole chart, encoded›</span><span class="u-note">↑ never sent to a server</span></div>
+  <p class="safety"><span aria-hidden="true">🛡️</span>“DawaiCard only re-formats what the doctor wrote. It does not suggest medicines or doses.”</p>
+  <footer class="sf"><span>💊 DawaiCard</span><span>6 / 11</span></footer>
+</section>
+
+<!-- 7. Proof -->
+<section class="slide s-proof" aria-label="7. Proof the decoder works">
+  <div class="kicker">Proof the decoder works · tested tonight</div>
+  <h1>44 test lines, run tonight</h1>
+  <div class="stats">
+    <div class="stat"><div class="num">23<small>/24</small></div><div class="lbl"><b>Set A</b> · first run<br>24 lines, one per rule</div></div>
+    <div class="stat"><div class="num">18<small>/20</small></div><div class="lbl"><b>Set B</b> · first run<br>20 messier lines written afterwards: capitals, double dashes, Hinglish, “tds x5days”</div></div>
+    <div class="stat win"><div class="num">44<small>/44</small></div><div class="lbl"><b>After the fixes</b><br>both sets, all lines</div></div>
+  </div>
+  <table class="fixes">
+    <thead><tr><th>What broke</th><th>What changed</th></tr></thead>
+    <tbody>
+      <tr><td>Insulin line kept the word “units” in the medicine name</td><td><span class="status">Fixed</span></td></tr>
+      <tr><td><code>1--0--1</code> with double dashes was not read</td><td><span class="status">Fixed</span></td></tr>
+      <tr><td>A bare <code>Rx</code> line created an empty medicine</td><td><span class="status">Fixed</span></td></tr>
+      <tr><td><code>Cap Becosules 1 OD</code> kept as “Becosules 1”</td><td><span class="status keep">On purpose</span> A bare number is often a strength: “Amaryl 2 OD” is the 2 mg tablet, not two tablets. DawaiCard never turns a bare number into a tablet count.</td></tr>
+    </tbody>
+  </table>
+  <p class="honest"><b>Honest note:</b> a same-session test on lines written for it. Next: lines typed from testers' real prescriptions.</p>
+  <footer class="sf"><span>💊 DawaiCard</span><span>7 / 11</span></footer>
+</section>
+
+<!-- 8. Real users -->
+<section class="slide s-real" aria-label="8. Real users and feedback">
+  <span class="deco corner-cap cap" aria-hidden="true"></span>
+  <div class="kicker">Real users and feedback</div>
+  <h1>Real users and what they told me</h1>
+  <div class="real">
+    <div class="real-main">
+      <div class="box"><h3>Testers</h3><span class="ph ph-xl">[ADD REAL: N testers]</span></div>
+      <div class="box"><h3>Where they got stuck</h3><span class="ph">[ADD REAL: where they got stuck]</span></div>
+      <div class="box wide quote-box"><span class="qmark" aria-hidden="true">“</span><span class="ph ph-lg">[ADD REAL: quote]</span></div>
+      <div class="box wide"><h3>Usage, from anonymous counters</h3><span class="ph">[ADD REAL: usage counts from /#/responses, e.g. charts created, parent opens, voice plays]</span></div>
+    </div>
+    <aside class="sim">
+      <span class="sim-label">Simulated (AI persona), not real users</span>
+      <p>Pre-launch walkthrough with simulated personas (not real users) found:</p>
+      <ul>
+        <li>Long prescriptions: users need to see which card is still unconfirmed</li>
+        <li>Hindi voice depends on the phone's installed voice; added a help tip</li>
+      </ul>
+    </aside>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>8 / 11</span></footer>
+</section>
+
+<!-- 9. What I changed -->
+<section class="slide s-changed" aria-label="9. What I changed because of testing">
+  <div class="kicker">Iteration</div>
+  <h1>What I changed because of testing</h1>
+  <div class="changes">
+    <div class="chg-list">
+      <p class="col-h">From the 44-line decoder test</p>
+      <div class="chg"><div class="chg-in">Insulin lines</div><div><p class="was">Before: “units” stayed in the medicine name</p><p class="now">Now: “10 units” is read as the dose</p></div></div>
+      <div class="chg"><div class="chg-in"><code>1--0--1</code></div><div><p class="was">Before: double dashes were not read</p><p class="now">Now: read the same as 1-0-1</p></div></div>
+      <div class="chg"><div class="chg-in"><code>Rx</code> on its own line</div><div><p class="was">Before: created an empty medicine</p><p class="now">Now: no empty card</p></div></div>
+      <div class="chg keep"><div class="chg-in"><code>Cap Becosules 1 OD</code></div><div><p class="was">Kept on purpose as “Becosules 1”</p><p class="now">A bare number is often a strength (“Amaryl 2 OD” = the 2 mg tablet), so it never becomes a tablet count.</p></div></div>
+    </div>
+    <div class="tester-change">
+      <p class="col-h">From real testers</p>
+      <span class="ph ph-lg ph-block">[ADD REAL: change made after tester feedback]</span>
+    </div>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>9 / 11</span></footer>
+</section>
+
+<!-- 10. Go-to-market -->
+<section class="slide s-gtm" aria-label="10. Go-to-market and AARRR">
+  <span class="deco corner-cap cap" aria-hidden="true"></span>
+  <div class="kicker">Go-to-market</div>
+  <h1>First 10 families, then AARRR</h1>
+  <div class="gtm">
+    <div class="first10">
+      <h3>First 10 users</h3>
+      <span class="ph ph-sm">[ADD REAL: names/groups]</span>
+      <ul>
+        <li>💼 Office friends group <code>?utm_source=office_group</code></li>
+        <li>🎓 College group <code>?utm_source=college_group</code></li>
+        <li>🏢 Apartment society group <code>?utm_source=society_group</code></li>
+        <li>👪 Family group <code>?utm_source=family_group</code></li>
+        <li>🏪 One local chemist <code>?utm_source=chemist_qr</code></li>
+      </ul>
+      <p class="small">Each group gets its own tracked link, so I can see which one works.</p>
+    </div>
+    <div class="aarrr">
+      <div class="a-row"><b>A</b><div><h4>Acquisition</h4><p>WhatsApp groups, plus a QR code at the chemist's counter</p></div></div>
+      <div class="a-row"><b>A</b><div><h4>Activation</h4><p>The parent opens the link and plays the voice within 24 h. Counted anonymously: <code>parent_open</code>, <code>voice_play</code></p></div></div>
+      <div class="a-row"><b>R</b><div><h4>Retention</h4><p>Dose changes and new courses bring the caregiver back to edit and resend (“day 2 of 5”, “course finished”)</p></div></div>
+      <div class="a-row"><b>R</b><div><h4>Referral</h4><p>Every parent chart says “Make a chart for your parents”. Siblings get the same link.</p></div></div>
+      <div class="a-row later"><b>R</b><div><h4>Revenue (later)</h4><p>Chemists and clinics pay for branded discharge and prescription charts. Families stay free.</p></div></div>
+    </div>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>10 / 11</span></footer>
+</section>
+
+<!-- 11. Why not ChatGPT, next, thanks -->
+<section class="slide dark s-close" aria-label="11. Why not ChatGPT, what's next, thank you">
+  <span class="deco corner-cap cap navy" aria-hidden="true"></span>
+  <div class="kicker">Why not just ChatGPT?</div>
+  <blockquote class="big-quote">ChatGPT can decode a prescription for you. It can't get your mother, who reads no English and never opens ChatGPT, to take the right pill at <em>9 PM tomorrow</em>.</blockquote>
+  <div class="close-grid">
+    <div class="next">
+      <h3>What's next</h3>
+      <ul>
+        <li>📷 Photo of the prescription → lines, still confirmed by the caregiver</li>
+        <li>🗣️ Marathi, Tamil, Telugu and Bengali voices</li>
+        <li>🔁 Refill reminders</li>
+      </ul>
+    </div>
+    <div class="thanks">
+      <p class="ty">Thank you <span lang="hi">· धन्यवाद</span></p>
+      <a href="https://dawaicard.vercel.app">▶ https://dawaicard.vercel.app</a>
+      <a href="https://github.com/ajaynair07/dawaicard">⌥ https://github.com/ajaynair07/dawaicard</a>
+      <p class="byline">Ajay · HelloPM Buildathon · Cohort 53</p>
+    </div>
+  </div>
+  <footer class="sf"><span>💊 DawaiCard</span><span>11 / 11</span></footer>
+</section>
+
+</main>
+<nav class="controls" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">1 / 11</span>
+  <button type="button" id="next" aria-label="Next slide">›</button>
+</nav>
+<script src="deck.js"></script>
+</body>
+</html>
