@@ -86,7 +86,7 @@
     document.title = 'Mission · DawaiCard';
     const c = cfg();
     DC.render(`
-      ${pageHero('🎯', 'Our mission', 'Every parent should be able to follow <span class="hl">their own prescription.</span>', 'In their own language, at their own pace, without waiting for a phone call from their children.', 'saffron photo')}
+      ${pageHero('🎯', 'Our mission', 'Every parent should be able to follow <span class="hl">their own prescription.</span>', 'In their own language, at their own pace, without waiting for a phone call from their children.', 'saffron')}
       <section class="sec">
         <div class="grid-3">
           <div class="feature rise" style="--d:1"><div class="f-ico">🧓</div><h3>Independence, not another app</h3><p>Parents already know WhatsApp. DawaiCard meets them there, so nothing new has to be learnt at 70.</p></div>

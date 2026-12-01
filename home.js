@@ -134,7 +134,7 @@
         </div>
         <div class="hero2-art">
           <div class="art-blob" aria-hidden="true"></div>
-          <figure class="hero-photo"><img id="hero-photo" src="assets/family-park.webp" alt="A son laughing with his elderly parents on a park bench" referrerpolicy="no-referrer"><figcaption>Photo: Shutterstock</figcaption></figure>
+          <figure class="hero-photo"><img id="hero-photo" src="https://images.pexels.com/photos/19811308/pexels-photo-19811308.jpeg?auto=compress&cs=tinysrgb&w=720" alt="An elderly Indian couple smiling together" width="360" height="480" referrerpolicy="no-referrer"><figcaption>Photo: Pexels</figcaption></figure>
           <div class="elders-fallback">${DC.ELDERS_SVG}</div>
           ${phoneCaregiver}
           ${phoneParent}
