@@ -17,22 +17,23 @@
   DC.contactLinks = () => {
     const c = cfg();
     const out = [];
-    if (c.whatsapp) out.push({ k: 'wa', label: 'WhatsApp', sub: 'Fastest reply', href: 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hi Ajay, I have a question about DawaiCard.') });
-    if (c.phone) out.push({ k: 'phone', label: 'Call', sub: c.phoneLabel || c.phone, href: 'tel:' + c.phone });
-    if (c.email) out.push({ k: 'mail', label: 'Email', sub: c.email, href: 'mailto:' + c.email + '?subject=' + encodeURIComponent('DawaiCard') });
-    if (c.instagram) out.push({ k: 'ig', label: 'Instagram', sub: '@' + c.instagram, href: 'https://instagram.com/' + c.instagram });
-    if (c.facebook) out.push({ k: 'fb', label: 'Facebook', sub: c.facebook, href: 'https://facebook.com/' + c.facebook });
+    if (c.whatsapp) out.push({ k: 'wa', label: 'WhatsApp', tip: 'Chat on WhatsApp', ext: true, href: 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hi DawaiCard team, I have a question.') });
+    if (c.phone) out.push({ k: 'phone', label: 'Call', tip: 'Call ' + (c.phoneLabel || c.phone), ext: false, href: 'tel:' + c.phone });
+    if (c.email) out.push({ k: 'mail', label: 'Email', tip: 'Email ' + c.email, ext: false, href: 'mailto:' + c.email + '?subject=' + encodeURIComponent('DawaiCard') });
+    if (c.instagram) out.push({ k: 'ig', label: 'Instagram', tip: 'Instagram @' + c.instagram, ext: true, href: 'https://www.instagram.com/' + c.instagram + '/' });
+    if (c.facebook) out.push({ k: 'fb', label: 'Facebook', tip: 'Facebook ' + c.facebook, ext: true, href: 'https://www.facebook.com/' + c.facebook });
     return out;
   };
+  const linkAttrs = (l) => 'href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + esc(l.tip) + '" title="' + esc(l.tip) + '"';
 
   DC.contactHTML = (withFaq) => `
     <section class="sec contact2 rise" id="contact">
       <div class="contact-left">
         <span class="eyebrow">Talk to us</span>
-        <h2 class="display2">Questions? <span class="hl2">Talk to Ajay directly.</span></h2>
-        <p class="muted">A real person replies, usually within a day. Pick whatever is easiest for you.</p>
-        <div class="contact-grid">
-          ${DC.contactLinks().map((l) => '<a class="contact-card c-' + l.k + '" href="' + esc(l.href) + '" target="_blank" rel="noopener"><span class="ci">' + DC.ICON[l.k] + '</span><span><b>' + esc(l.label) + '</b><small>' + esc(l.sub) + '</small></span></a>').join('')}
+        <h2 class="display2">Questions? <span class="hl2">Talk to the DawaiCard team directly.</span></h2>
+        <p class="muted">A real person replies, usually within a day. Tap whichever is easiest for you.</p>
+        <div class="contact-icons">
+          ${DC.contactLinks().map((l) => '<a class="ci-btn c-' + l.k + '" ' + linkAttrs(l) + ' data-tip="' + esc(l.label) + '">' + DC.ICON[l.k] + '</a>').join('')}
         </div>
       </div>
       ${withFaq ? '<div class="contact-right faq2"><h3>Families often ask</h3>' + (DC.FAQ || []).slice(0, 4).map((q) => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('') + '<a class="more-link" href="#/help">More questions families ask →</a></div>' : ''}
@@ -49,7 +50,7 @@
         <nav class="foot-links" aria-label="Footer">
           <a href="#/how">How it works</a><a href="#/mission">Mission</a><a href="#/safety">Safety</a><a href="#/privacy">Privacy</a><a href="#/help">Help</a><a href="#/#contact" data-scroll="contact">Contact</a>
         </nav>
-        <div class="foot-social">${DC.contactLinks().map((l) => '<a href="' + esc(l.href) + '" target="_blank" rel="noopener" aria-label="' + esc(l.label) + '">' + DC.ICON[l.k] + '</a>').join('')}</div>
+        <div class="foot-social">${DC.contactLinks().map((l) => '<a class="c-' + l.k + '" ' + linkAttrs(l) + '>' + DC.ICON[l.k] + '</a>').join('')}</div>
       </div>
       <div class="foot-bottom">© ${new Date().getFullYear()} DawaiCard™. All rights reserved. · <span lang="hi">${esc(c.taglineHi || '')}</span></div>`;
   };
@@ -58,7 +59,7 @@
     const el = document.getElementById('wa-fab');
     const c = cfg();
     if (!el || !c.whatsapp) return;
-    el.href = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hi Ajay, I have a question about DawaiCard.');
+    el.href = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hi DawaiCard team, I have a question.');
     el.innerHTML = DC.ICON.wa + '<span class="sr-only">Chat with us on WhatsApp</span>';
   };
 
@@ -98,8 +99,8 @@
         <span class="eyebrow">What comes next</span>
         <h2 class="display2">The road ahead</h2>
         <ol class="timeline">
-          <li><b>Now</b> Type the prescription, check it, send it on WhatsApp. Voice in 9 languages.</li>
-          <li><b>Next</b> Photo of the prescription becomes lines, still confirmed by the family before anything reaches the chart.</li>
+          <li><b>Now</b> Photograph or type the prescription, check every line, send it on WhatsApp. Voice in 9 languages.</li>
+          <li><b>Next</b> Better reading of handwritten prescriptions, still confirmed by the family before anything reaches the chart.</li>
           <li><b>Then</b> Refill reminders before a course runs out, and printed charts at the chemist's counter.</li>
         </ol>
       </section>
@@ -114,17 +115,18 @@
       ${pageHero('⚙️', 'How it works', 'From doctor\'s shorthand to <span class="hl">a chart your parent can follow.</span>', 'Three steps for you, one tap for your parent. Here is exactly what happens, with no magic.', 'teal')}
       <section class="sec">
         <div class="grid-2">
-          <div class="feature rise" style="--d:1"><div class="f-num">1</div><h3>It reads shorthand with fixed rules</h3><p>"1-0-1" always means one in the morning and one at night. "HS" always means bedtime. The same line always gives the same answer.</p></div>
-          <div class="feature rise" style="--d:2"><div class="f-num">2</div><h3>You confirm every medicine</h3><p>A chart cannot be created until each line is ticked as matching the paper. Unclear lines are flagged in plain words.</p></div>
-          <div class="feature rise" style="--d:3"><div class="f-num">3</div><h3>The chart lives in the link</h3><p>The medicine list is packed into the part of the link after "#", which browsers never send to a server.</p></div>
-          <div class="feature rise" style="--d:4"><div class="f-num">4</div><h3>The voice is your phone's own</h3><p>Android, iPhone and Chrome read the chart aloud in your parent's language. Nothing is recorded or uploaded.</p></div>
+          <div class="feature rise" style="--d:1"><div class="f-num">1</div><h3>Photo or typing, your choice</h3><p>Snap the prescription and it is read on your phone (the photo is never uploaded), or type the lines yourself. Either way, the lines land in one box you can fix.</p></div>
+          <div class="feature rise" style="--d:2"><div class="f-num">2</div><h3>It reads shorthand with fixed rules</h3><p>"1-0-1" always means one in the morning and one at night. "HS" always means bedtime. The same line always gives the same answer.</p></div>
+          <div class="feature rise" style="--d:3"><div class="f-num">3</div><h3>You confirm every medicine</h3><p>A chart cannot be created until each line is ticked as matching the paper. Unclear lines are flagged in plain words.</p></div>
+          <div class="feature rise" style="--d:4"><div class="f-num">4</div><h3>The chart lives in the link</h3><p>The medicine list is packed into the part of the link after "#", which browsers never send to a server.</p></div>
+          <div class="feature rise" style="--d:5"><div class="f-num">5</div><h3>The voice is your phone's own</h3><p>Android, iPhone and Chrome read the chart aloud in your parent's language. Nothing is recorded or uploaded.</p></div>
         </div>
       </section>
       <section class="sec"><span class="eyebrow">What it understands</span><h2 class="display2">Prescription shorthand, decoded</h2><div class="card">${DC.shorthandTable()}</div></section>
       <section class="sec"><span class="eyebrow">What it will not do</span>
         <div class="grid-3">
           <div class="feature soft"><div class="f-ico">💊</div><p>Suggest a medicine, change a dose, or say whether two medicines are safe together.</p></div>
-          <div class="feature soft"><div class="f-ico">📷</div><p>Read photos of prescriptions yet. You type the lines, which is also how you check them.</p></div>
+          <div class="feature soft"><div class="f-ico">✍️</div><p>Read very messy handwriting reliably. The photo reader works best on printed or neat prescriptions, and you still check every line.</p></div>
           <div class="feature soft"><div class="f-ico">⏰</div><p>Send alarms yet. The WhatsApp link and the fridge chart are the reminder for now.</p></div>
         </div>
       </section>

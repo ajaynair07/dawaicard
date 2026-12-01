@@ -89,14 +89,26 @@
     if (!c.founderNote) return '';
     return `
       <section class="sec founder2 rise">
-        <div class="founder-photo">${c.founderPhoto ? '<img src="' + esc(c.founderPhoto) + '" alt="' + esc(c.founderName) + ', founder of DawaiCard" width="300" height="400" loading="lazy">' : ''}</div>
-        <div class="founder-note">
-          <span class="eyebrow">A note from ${esc(c.founderName)}</span>
+        <div class="founder-photo">${c.founderPhoto ? '<img src="' + esc(c.founderPhoto) + '" alt="' + esc(c.founderName) + ', founder of DawaiCard" width="300" height="400" loading="lazy">' : ''}<span class="photo-tag">${esc(c.founderName)} · Founder</span></div>
+        <div class="rx-pad">
+          <div class="rx-head"><span class="logo-pill" aria-hidden="true"></span><div><b>DawaiCard</b><small>A note from the founder</small></div><span class="rx-when">Take daily</span></div>
+          <div class="rx-symbol" aria-hidden="true">℞</div>
           <blockquote>"${esc(c.founderNote)}"</blockquote>
-          <div class="founder-sign"><b>${esc(c.founderName)}</b><span>${esc(c.founderRole || '')}</span></div>
+          <div class="rx-sign"><span class="sig" aria-hidden="true">${esc(c.founderName)}</span><p><b>${esc(c.founderName)}:</b> ${esc(c.founderRole || '')}</p></div>
+          <div class="rx-foot"><button type="button" class="btn btn-ghost hear-note" data-act="hear-note">▶ Hear this note</button><span class="rx-stamp" aria-hidden="true">${esc(c.tagline || '')}</span></div>
         </div>
       </section>`;
   };
+
+  // "Hear this note": the founder's words in the same phone voice a parent hears
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act="hear-note"]');
+    if (!b) return;
+    if (b.classList.contains('speaking')) { DC.TTS.stop(); b.classList.remove('speaking'); b.textContent = '▶ Hear this note'; return; }
+    b.classList.add('speaking');
+    b.innerHTML = '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Stop';
+    DC.TTS.speak([DC.CONFIG.founderNote], 'en', () => { b.classList.remove('speaking'); b.textContent = '▶ Hear this note'; });
+  });
 
   function langCards() {
     return DC.LANG_ORDER.map((k, i) => {
@@ -122,7 +134,8 @@
         </div>
         <div class="hero2-art">
           <div class="art-blob" aria-hidden="true"></div>
-          ${DC.ELDERS_SVG}
+          <figure class="hero-photo"><img id="hero-photo" src="https://images.pexels.com/photos/19811308/pexels-photo-19811308.jpeg?auto=compress&cs=tinysrgb&w=900" alt="An elderly Indian couple smiling together at home" width="420" height="560" referrerpolicy="no-referrer"><figcaption>Photo: Pexels</figcaption></figure>
+          <div class="elders-fallback">${DC.ELDERS_SVG}</div>
           ${phoneCaregiver}
           ${phoneParent}
           <span class="sticker">Live preview of the real app</span>
@@ -191,6 +204,12 @@
       ${DC.contactHTML(true)}
     `);
     if (DC.mountStory) DC.mountStory(document.getElementById('story-player'));
+    // Real photo when the network allows it; the illustration otherwise (no broken image)
+    const art = document.querySelector('.hero2-art');
+    const photo = document.getElementById('hero-photo');
+    const showPhoto = () => art.classList.add('has-photo');
+    const noPhoto = () => art.classList.remove('has-photo');
+    if (photo.complete && photo.naturalWidth) showPhoto(); else { photo.addEventListener('load', showPhoto); photo.addEventListener('error', noPhoto); }
     document.getElementById('lang-grid').addEventListener('click', (e) => {
       const b = e.target.closest('[data-say]');
       if (!b) return;

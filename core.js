@@ -18,7 +18,7 @@ window.DC = window.DC || {};
     // Optional: YouTube video ID of a recorded demo (the part after "v="); embedded above the story player
     demoVideoId: '',
     founderName: 'Ajay',
-    founderRole: 'Founder & Chief of Everything · Caregiver · AI Frontier Product Builder',
+    founderRole: 'Founder & Chief of Everything · Caregiver for my creators · AI Frontier Product Builder',
     founderPhoto: 'assets/ajay.jpg',
     founderNote: "I wanted my parents to stay independent, stay healthy and never feel like they're a burden. I wanted to know every dose was taken, even when I'm miles away. When no app felt simple enough for them, I stopped waiting and started building!!",
     tagline: 'Dawai ka time, hamesha sahi time.',

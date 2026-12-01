@@ -27,11 +27,12 @@
     ["Your parent's medicine list", 'Saved in your chat history', 'Saved in an account', 'Not stored on any server']
   ];
   const FAQ = [
-    ['Does my parent need to install anything?', "No. They tap the link you send on WhatsApp. It opens in the phone's browser and can read the chart out in Hindi."],
+    ['Does my parent need to install anything?', "No. They tap the link you send on WhatsApp. It opens in the phone's browser and can read the chart out in their language."],
+    ['Can it read a photo of the prescription?', "Yes. On the first screen tap \"Take a photo\" or \"Choose a photo\". It works best with printed or neat prescriptions. The photo is read on your phone and never uploaded, and you check every line before the chart is made."],
     ['Is it safe to rely on?', 'DawaiCard only re-formats what the doctor wrote, using fixed rules, and you confirm every line before the chart is made. It never suggests a medicine or a dose. When a line is unclear, it says so instead of guessing.'],
     ['Where is the medicine list stored?', 'On your phone, and inside the link you send. It is not uploaded to our server. Anyone you forward the link to can read it, so share it only with family.'],
     ['The voice is not speaking Hindi.', 'Open the link in Chrome on Android or Safari on iPhone. On Android, go to Settings → Text-to-speech → Google and install the Hindi voice.'],
-    ['Which languages work?', 'Hindi and English today. Marathi, Tamil, Telugu and Bengali are next.'],
+    ['Which languages work?', 'Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam and English. Every chart also shows English beside each line so you can check it.'],
     ['Does it cost anything?', 'No. It is free during the pilot.']
   ];
 

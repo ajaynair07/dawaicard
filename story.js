@@ -50,6 +50,7 @@
         <button type="button" class="sp-big" aria-label="Play the story"><span>▶</span></button>
       </div>
       <div class="sp-cap" aria-live="polite"></div>
+      <div class="sp-note" hidden></div>
       <div class="sp-bar" aria-hidden="true">${SCENES.map(() => '<span><i></i></span>').join('')}</div>
       <div class="sp-ctrl">
         <button type="button" class="sp-btn sp-play" aria-label="Play">▶</button>
@@ -59,7 +60,14 @@
     const scenes = root.querySelectorAll('.sp-scene');
     const bars = root.querySelectorAll('.sp-bar i');
     const cap = root.querySelector('.sp-cap');
+    const note = root.querySelector('.sp-note');
     const playBtn = root.querySelector('.sp-play');
+    // Some devices (many office laptops) ship without Indian voices. Say so instead of staying silent.
+    const checkVoice = () => {
+      const missing = sound && DC.TTS.supported && DC.TTS.voices.length > 0 && !DC.TTS.voiceFor(lang);
+      note.hidden = !missing;
+      if (missing) note.textContent = (lang === 'hi' ? 'This device has no Hindi voice installed, so the narration is silent here. Captions keep playing. On Android phones, iPhones and Chrome the Hindi voice plays.' : 'This device has no English voice installed, so the narration is silent. Captions keep playing.');
+    };
 
     const show = (k) => {
       i = k;
@@ -77,6 +85,7 @@
       b.style.transition = 'width ' + ms + 'ms linear';
       b.style.width = '100%';
       if (sound) DC.TTS.speak([SCENES[i][lang]], lang);
+      checkVoice();
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (i + 1 >= SCENES.length) { stop(true); return; }
@@ -122,6 +131,7 @@
       root.querySelectorAll('.sp-lang button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       cap.textContent = SCENES[i][lang];
       cap.setAttribute('lang', lang);
+      checkVoice();
       if (playing) runScene();
     });
     show(0);
