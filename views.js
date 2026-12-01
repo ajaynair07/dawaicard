@@ -154,7 +154,7 @@
           <div id="ocr-msg" role="status"></div>
         </div>
       </div>
-      <label for="rx">Medicines, one per line, exactly as written on the prescription</label>
+      <label for="rx">Medicines, one per line: read from the photo above, or type them as written</label>
       <textarea id="rx" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="${esc(DC.SAMPLE_TEXT)}">${esc(d.text || '')}</textarea>
       <div class="row">
         <button type="button" class="btn btn-ghost" id="use-sample">Use a sample prescription</button>

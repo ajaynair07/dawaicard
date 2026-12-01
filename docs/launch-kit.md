@@ -103,7 +103,7 @@ Record on a phone with screen recording, in portrait. Use the built-in sample pr
 
 | Time | On screen | Voice-over (Ajay) |
 |---|---|---|
-| 0 to 5 s | The sample line "Tab Telma 40 1-0-1 after food x 30 days" typed on screen | "If your parents can't read 'Telma 40, 1-0-1, PC', this is for you." `[AJAY, in your words: one optional line on who you made this for]` |
+| 0 to 5 s | The sample line "Tab Telma 40 1-0-1 after food x 30 days" typed on screen | "If your parents can't read 'Telma 40, 1-0-1, PC', this is for you. When no app felt simple enough for my parents, I stopped waiting and started building." |
 | 5 to 15 s | Home page, tap "Make a chart". Pick माँ and हिंदी. Tap "Use a sample prescription". | "You type the medicines exactly as the doctor wrote them. Or try the sample." |
 | 15 to 30 s | Check screen. Before recording, add one extra line "Tab Amaryl 2 OD" under the sample so a warning appears (the sample alone shows none). Scroll through the cards, show the Hindi read-back, show the once-a-day warning on the Amaryl card, tap "Matches the prescription" on each, then "Create the chart". | "DawaiCard decodes every line with fixed rules, shows it back in English and Hindi, and nothing reaches the chart until you confirm each line against the paper." |
 | 30 to 42 s | Chart screen. Tap "Listen first" and let the Hindi voice play for about 5 seconds. | (Let the app's voice play: "सुबह की दवाई। Telma 40। एक गोली, खाने के बाद।" If you set a pill colour on the check screen, it says the colour too, for example "एक सफ़ेद गोली".) |
@@ -120,23 +120,15 @@ Fill one row per person. Use initials only. "Lines clean" means lines confirmed 
 
 | # | Initials | Channel (utm) | Parent and city | Lives with them? | Medicines | Interview done? | Tested? | Chart made? | Sent to parent? | Parent opened / played voice? | Lines typed / lines clean | Where they got stuck | Reuse score (0 to 10) | Day-7: still used? | Day-7: told anyone? |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | [ADD REAL] | | | | | | | | | | | | | | |
-| 2 | [ADD REAL] | | | | | | | | | | | | | | |
-| 3 | [ADD REAL] | | | | | | | | | | | | | | |
-| 4 | [ADD REAL] | | | | | | | | | | | | | | |
-| 5 | [ADD REAL] | | | | | | | | | | | | | | |
-| 6 | [ADD REAL] | | | | | | | | | | | | | | |
-| 7 | [ADD REAL] | | | | | | | | | | | | | | |
-| 8 | [ADD REAL] | | | | | | | | | | | | | | |
-| 9 | [ADD REAL] | | | | | | | | | | | | | | |
-| 10 | [ADD REAL] | | | | | | | | | | | | | | |
+| 1 | | | | | | | | | | | | | | | |
+| 2 | | | | | | | | | | | | | | | |
+| 3 | | | | | | | | | | | | | | | |
+| 4 | | | | | | | | | | | | | | | |
+| 5 | | | | | | | | | | | | | | | |
+| 6 | | | | | | | | | | | | | | | |
+| 7 | | | | | | | | | | | | | | | |
+| 8 | | | | | | | | | | | | | | | |
+| 9 | | | | | | | | | | | | | | | |
+| 10 | | | | | | | | | | | | | | | |
 
-**Totals to copy into the PRD (section 10) when done:**
-
-- Charts made: `[ADD REAL: n of 10]`
-- Sent to a parent: `[ADD REAL: n of charts made]`
-- Real lines typed, and lines clean: `[ADD REAL: clean / typed]`
-- Wrong lines that reached a final chart: `[ADD REAL]`
-- Still used on day 7: `[ADD REAL: n of 10]`
-- Passed it on without being asked: `[ADD REAL: n of 10]`
-- Best channel by charts made, not clicks: `[ADD REAL]`
+**Totals to copy into the PRD (section 10) after day 7:** charts made (out of 10), charts sent to a parent, real lines typed and how many were clean, wrong lines that reached a final chart (target 0), still used on day 7, passed on without being asked, and the best channel by charts made, not clicks.

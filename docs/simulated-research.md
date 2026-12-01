@@ -2,7 +2,7 @@
 
 Ajay, 1 December 2026.
 
-**Read this first.** Everything in this file is simulated. The people, their families, their words and their reactions were written with an AI model, as personas, so that I could rehearse my interview and test scripts and sharpen my hypotheses before talking to real people tonight. None of it is evidence. It must not be quoted, counted or presented as user research, in the PRD or anywhere else. Every item below carries the label "Simulated (AI persona), not a real user". When real sessions happen, their results go into the PRD's `[ADD REAL]` slots, and this file stays as a record of what I expected.
+**Read this first.** Everything in this file is simulated. The people, their families, their words and their reactions were written with an AI model, as personas, so that I could rehearse my interview and test scripts and sharpen my hypotheses before talking to real people tonight. None of it is evidence. It must not be quoted, counted or presented as user research, in the PRD or anywhere else. Every item below carries the label "Simulated (AI persona), not a real user". When real sessions happen, their results go into the PRD's "Status on 1 Dec" table and the test report, and this file stays as a record of what I expected.
 
 One thing in the walkthroughs is real: for every line a persona "types", the decoded result I describe is what the real DawaiCard decoder produces for that exact line. I ran each one. The persona's reactions to it are invented.
 
@@ -10,13 +10,13 @@ One thing in the walkthroughs is real: for every line a persona "types", the dec
 
 ## Part 1: six simulated caregiver interviews
 
-### Interview 1: Neha, Gurugram, mother in Kanpur
+### Interview 1: Ritika, Gurugram, mother in Kanpur
 
 **Simulated (AI persona), not a real user.**
 
-Neha is 31 and works long hours in Gurugram. Her parents live in Kanpur. Her mother, 62, takes five medicines: two for BP, one for sugar, a thyroid tablet and a calcium tablet, plus a vitamin D sachet once a week. Her mother reads Hindi slowly and does not read the English on the prescription. She listens to WhatsApp voice notes every day, mostly from Neha's aunt.
+Ritika is 31 and works long hours in Gurugram. Her parents live in Kanpur. Her mother, 62, takes five medicines: two for BP, one for sugar, a thyroid tablet and a calcium tablet, plus a vitamin D sachet once a week. Her mother reads Hindi slowly and does not read the English on the prescription. She listens to WhatsApp voice notes every day, mostly from Ritika's aunt.
 
-*Last time it changed:* after the follow-up visit, her father posted a photo of the prescription in the family group. Neha called that night and read out each line while her mother wrote it in Hindi in a notebook. It took two calls, about half an hour in all, and her mother called again the next morning to ask whether the new tablet was before or after breakfast.
+*Last time it changed:* after the follow-up visit, her father posted a photo of the prescription in the family group. Ritika called that night and read out each line while her mother wrote it in Hindi in a notebook. It took two calls, about half an hour in all, and her mother called again the next morning to ask whether the new tablet was before or after breakfast.
 
 *A miss in the last month:* her mother took the weekly vitamin D sachet two days running, because it was written in the notebook in the same list as the daily tablets.
 
@@ -112,7 +112,7 @@ Arjun is 26 and works in Delhi. His grandmother, 81, lives in Kolkata with an at
 
 Each walkthrough follows the actual three screens. The decoded results are the real decoder's output for the exact lines shown. Times, hesitations and words are invented.
 
-### Walkthrough 1: Neha makes a chart for her mother
+### Walkthrough 1: Ritika makes a chart for her mother
 
 **Simulated (AI persona), not a real user.**
 
@@ -130,7 +130,7 @@ Vitamin D3 60k once a week x 8 weeks on Sunday
 
 *What happened (simulated):* she read the Thyronorm warning and said, "Yes, morning is right, she takes it before tea," and confirmed. She tapped the bottom button early and read "Confirm 2 more to continue", then went back. When she saw the weekly medicine in its own "हफ़्ते में एक बार" box with "रविवार", she said this would have stopped the double sachet. She sent it on WhatsApp in about four minutes.
 
-*What broke (simulated):* on her mother's phone the voice did not play in Hindi and the app showed "Hindi voice not found on this phone. Android: Settings → Text-to-speech → install Hindi." Neha had to talk her mother through phone settings over a call, which is exactly the kind of remote tech support she wanted to avoid.
+*What broke (simulated):* on her mother's phone the voice did not play in Hindi and the app showed "Hindi voice is not installed on this phone. Android: Settings → Text-to-speech → Google → install it." Ritika had to talk her mother through phone settings over a call, which is exactly the kind of remote tech support she wanted to avoid.
 
 *What I would change:* tell the caregiver, before they send, to stay on the call while the parent taps ▶ once, and consider a fallback when no Hindi voice exists.
 

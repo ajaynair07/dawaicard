@@ -10,7 +10,7 @@ The son or daughter who looks after a parent's daily medicines. Prescriptions in
 
 ## How it works
 
-1. **Type it as written.** One medicine per line. DawaiCard reads 1-0-1, OD, BD, TDS, QID, HS, SOS, AC/PC, Hinglish ("khane ke baad", "subah", "5 din"), durations, weekly doses, syrups, drops, inhalers and insulin units.
+1. **Snap or type it.** Take a photo of the prescription (read on the phone with Tesseract.js, never uploaded) or type one medicine per line. DawaiCard reads 1-0-1, OD, BD, TDS, QID, HS, SOS, AC/PC, Hinglish ("khane ke baad", "subah", "5 din"), durations, weekly doses, syrups, drops, inhalers and insulin units.
 2. **Check every line.** Each line is shown back in plain words. Nothing reaches the chart until the caregiver taps "Matches the prescription" on it. Unclear lines are flagged in plain language instead of being guessed.
 3. **Send on WhatsApp.** The parent sees a "Now" card for the current time of day, taps ▶ to hear it, and ticks doses as taken. There is also a printable fridge chart.
 
@@ -48,3 +48,5 @@ Settings in `core.js` (`DC.CONFIG`): `feedbackWhatsApp` (number for contact butt
 | `api/responses.js`, `api/event.js` | Vercel functions for form answers and usage counts |
 | `deck.html` | Pitch deck |
 | `docs/` | PRD, research kit, test report, launch kit |
+
+Photos in `assets/` of elderly parents are from Wikimedia Commons under CC0 (public domain dedication): "An Indian elderly couple in front of the Indian Museum in Kolkata" by Billjones94, and "Old Indian woman with a sari" by Yolanda; "Pill Organizer With Vitamins And Medicines" by Stevepb; "Indian man standing in doorway" by Abhas Mishra and "Woman with bindi smiles" by Oriol Casas (both via Unsplash). The founder photo is Ajay's own.

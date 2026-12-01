@@ -21,8 +21,8 @@
     },
     {
       art: '<div class="sc-check"><div class="mini-phone"><div class="ln">Telma 40 <i>✓</i></div><div class="ln">Glycomet 500 <i>✓</i></div><div class="ln">Atorva 10 <i>✓</i></div></div></div>',
-      en: 'Now she types the prescription into DawaiCard and checks every line.',
-      hi: 'अब नेहा पर्ची DawaiCard में लिखती है और हर लाइन जाँचती है।'
+      en: 'Now she snaps the prescription in DawaiCard and checks every line it read.',
+      hi: 'अब नेहा पर्ची की फ़ोटो DawaiCard में लेती है और हर लाइन जाँचती है।'
     },
     {
       art: '<div class="sc-wa"><div class="bubble" lang="hi">माँ 🙏 आपकी दवाइयों का चार्ट 👇<u>dawaicard.vercel.app</u></div><div class="mini-phone parent"><div class="now" lang="hi">🌙 अभी: रात की दवाई</div><div class="listen"><span class="wave"><i></i><i></i><i></i><i></i></span> <span lang="hi">सुनिए</span></div></div></div>',

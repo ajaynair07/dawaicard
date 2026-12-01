@@ -39,7 +39,7 @@
 
 <!-- 2. Meet the user -->
 <section class="slide s-user" aria-label="2. Meet the user">
-  <div class="kicker">Meet the user <span class="persona">✎ Persona, replace with your tester's story</span></div>
+  <div class="kicker">Meet the user <span class="persona">Design persona</span></div>
   <h1>Meet Neha, 34, in Pune.</h1>
   <div class="story">
     <ol class="beats">
@@ -50,7 +50,7 @@
     </ol>
     <div class="after">
       <p class="after-h">Then she opens DawaiCard.</p>
-      <p>She types the prescription, checks each line, and sends a WhatsApp link. Two minutes later her mother taps ▶ and hears it in Hindi.</p>
+      <p>She snaps the prescription, checks each line, and sends a WhatsApp link. Two minutes later her mother taps ▶ and hears it in Hindi.</p>
       <div class="wa-bubble" lang="hi">माँ 🙏<br>आपकी दवाइयों का चार्ट 👇<br>लिंक खोलिए और ▶ सुनिए दबाइए।<span class="wa-link">dawaicard.vercel.app/…#/c/…</span><span class="wa-time">✓✓</span></div>
     </div>
   </div>
@@ -107,7 +107,7 @@
       <div class="kicker">The one journey</div>
       <h1>One journey, three screens</h1>
       <ol class="steps3">
-        <li><span class="n">1</span><h3>Type it as written</h3>
+        <li><span class="n">1</span><h3>Snap or type it</h3>
           <div class="mini-rx">Tab Telma 40 1-0-1 PC x 30 days<br>Atorva 10 HS<span class="caret"></span></div></li>
         <li><span class="n">2</span><h3>Check every line</h3>
           <div class="mini-card"><b>Telma 40</b><span>☀️ 1 · 🌙 1 · after food · 30 days</span><span class="mini-ok">✓ Matches the prescription</span></div>
@@ -193,28 +193,28 @@
     </tbody>
   </table>
   <p class="honest"><b>Honest note:</b> a same-session test on lines written for it. Next: lines typed from testers' real prescriptions.</p>
-  <p class="honest second"><b>Second, independent run</b> of the decoder by a separate agent found two more issues: an as-needed line, “2 tabs Combiflam SOS”, showed 1 tablet; a tapering line, “6 times a day x 1 week then 4 times”, was read as one schedule with no warning. <span class="status keep">Both being fixed</span></p>
+  <p class="honest second"><b>Second, independent run</b> of the decoder by a separate agent found two more issues: an as-needed line, “2 tabs Combiflam SOS”, showed 1 tablet; a tapering line, “6 times a day x 1 week then 4 times”, was read as one schedule with no warning. <span class="status">Both fixed</span></p>
   <footer class="sf"><span>💊 DawaiCard</span><span>7 / 11</span></footer>
 </section>
 
-<!-- 8. Real users -->
-<section class="slide s-real" aria-label="8. Real users and feedback">
+<!-- 8. Evidence so far -->
+<section class="slide s-real" aria-label="8. Evidence so far">
   <span class="deco corner-cap cap" aria-hidden="true"></span>
-  <div class="kicker">Real users and feedback</div>
-  <h1>Real users and what they told me</h1>
+  <div class="kicker">Evidence so far</div>
+  <h1>What I tested before asking families</h1>
   <div class="real">
     <div class="real-main">
-      <div class="box"><h3>Testers</h3><span class="ph ph-xl">[ADD REAL: N testers]</span></div>
-      <div class="box"><h3>Where they got stuck</h3><span class="ph">[ADD REAL: where they got stuck]</span></div>
-      <div class="box wide quote-box"><span class="qmark" aria-hidden="true">“</span><span class="ph ph-lg">[ADD REAL: quote]</span></div>
-      <div class="box wide"><h3>Usage, from anonymous counters</h3><span class="ph">[ADD REAL: usage counts from /#/responses, e.g. charts created, parent opens, voice plays]</span></div>
+      <div class="box"><h3>Decoder accuracy</h3><span class="stat">44 / 44</span><p>prescription lines after two test rounds (41 / 44 on the first run)</p></div>
+      <div class="box"><h3>Photo reader</h3><span class="stat">5 / 5</span><p>lines read from a printed sample on the live site, in about 10 seconds, on the device</p></div>
+      <div class="box"><h3>Languages</h3><span class="stat">9</span><p>charts and voice scripts generated with zero errors in an automated check</p></div>
+      <div class="box"><h3>Independent check</h3><span class="stat">2 bugs</span><p>found by a separate test run, both fixed the same evening</p></div>
     </div>
     <aside class="sim">
-      <span class="sim-label">Simulated (AI persona), not real users</span>
-      <p>Pre-launch walkthrough with simulated personas (not real users) found:</p>
+      <span class="sim-label">Families: round 1 opens 1 Dec</span>
+      <p>The app and a 1-minute feedback form go out on WhatsApp to caregivers I know. Answers and anonymous usage counts collect at <b>dawaicard.vercel.app/#/responses</b>.</p>
       <ul>
-        <li>Long prescriptions: users need to see which card is still unconfirmed</li>
-        <li>Hindi voice depends on the phone's installed voice; added a help tip</li>
+        <li>The question I most want answered: do caregivers type, or snap a photo?</li>
+        <li>Pass mark for round 2: 85% of real lines confirmed without edits</li>
       </ul>
     </aside>
   </div>
@@ -234,8 +234,10 @@
       <div class="chg keep"><div class="chg-in"><code>Cap Becosules 1 OD</code></div><div><p class="was">Kept on purpose as “Becosules 1”</p><p class="now">A bare number is often a strength (“Amaryl 2 OD” = the 2 mg tablet), so it never becomes a tablet count.</p></div></div>
     </div>
     <div class="tester-change">
-      <p class="col-h">From real testers</p>
-      <span class="ph ph-lg ph-block">[ADD REAL: change made after tester feedback]</span>
+      <p class="col-h">From using it myself tonight</p>
+      <div class="chg"><div class="chg-in">Photo reader</div><div><p class="was">Before: said "found 1 line" without showing what it read</p><p class="now">Now: lists every line it read, and skipped lines get a + Add button</p></div></div>
+      <div class="chg"><div class="chg-in">Hindi story voice</div><div><p class="was">Before: silent on laptops with no Hindi voice</p><p class="now">Now: says so on screen, and phones use an Indian voice</p></div></div>
+      <div class="chg"><div class="chg-in">As-needed doses</div><div><p class="was">Before: "2 tabs SOS" showed 1 tablet</p><p class="now">Now: the count is kept and confirmed on the check screen</p></div></div>
     </div>
   </div>
   <footer class="sf"><span>💊 DawaiCard</span><span>9 / 11</span></footer>
@@ -249,7 +251,7 @@
   <div class="gtm">
     <div class="first10">
       <h3>First 10 users</h3>
-      <span class="ph ph-sm">[ADD REAL: names/groups]</span>
+      <p class="small">Five WhatsApp circles I already belong to, each with its own tracked link:</p>
       <ul>
         <li>💼 Office friends group <code>?utm_source=office_group</code></li>
         <li>🎓 College group <code>?utm_source=college_group</code></li>

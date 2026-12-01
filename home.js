@@ -68,7 +68,7 @@
     </div></div>`;
 
   const STEPS = [
-    ['1', 'Type it as written', '"Telma 40 1-0-1 PC", "Atorva 10 HS". Shorthand, Hinglish and insulin units all work.', 'teal'],
+    ['1', 'Snap or type it', 'Take a photo of the prescription, or type the lines. Shorthand, Hinglish and insulin units all work.', 'teal'],
     ['2', 'Check every line', 'Each line is read back in plain words. Nothing reaches the chart until you tick it.', 'saffron'],
     ['3', 'Send on WhatsApp', 'One tap. Your parent opens a link, with nothing to install and no login.', 'green'],
     ['4', 'They listen', 'The chart opens on what to take now and reads it aloud in their language.', 'violet']
@@ -128,13 +128,13 @@
         <div class="hero2-text rise">
           <span class="eyebrow">For families who look after a parent's medicines</span>
           <h1 class="display">The doctor's prescription, <span class="hl">in your parent's language.</span></h1>
-          <p class="lead">DawaiCard turns <span class="rx">Telma 40 1-0-1 PC</span> into a picture chart and a voice note your parent can follow on WhatsApp. No app. No login. No guessing.</p>
+          <p class="lead">Snap a photo of the prescription, or type lines like <span class="rx">Telma 40 1-0-1 PC</span>. DawaiCard turns it into a picture chart and a voice note your parent can follow on WhatsApp. No app. No login. No guessing.</p>
           <div class="cta-row"><a class="btn btn-3d" href="#/new">Make my parent's chart · free</a><a class="btn btn-soft" href="#/#story">▶ Watch the story</a></div>
-          <div class="trust"><span>✓ Free</span><span>✓ No sign-up</span><span>✓ Any phone</span><span>✓ 9 languages</span></div>
+          <div class="trust"><span>✓ Free</span><span>✓ Reads photos</span><span>✓ No sign-up</span><span>✓ 9 languages</span></div>
         </div>
         <div class="hero2-art">
           <div class="art-blob" aria-hidden="true"></div>
-          <figure class="hero-photo"><img id="hero-photo" src="https://images.pexels.com/photos/19811308/pexels-photo-19811308.jpeg?auto=compress&cs=tinysrgb&w=720" alt="An elderly Indian couple smiling together" width="360" height="480" referrerpolicy="no-referrer"><figcaption>Photo: Pexels</figcaption></figure>
+          <figure class="hero-photo"><img id="hero-photo" src="assets/elders-couple.jpg" alt="An elderly Indian couple outside the Indian Museum in Kolkata" width="600" height="804"></figure>
           <div class="elders-fallback">${DC.ELDERS_SVG}</div>
           ${phoneCaregiver}
           ${phoneParent}
@@ -181,8 +181,13 @@
       </section>
 
       <section class="sec">
-        <span class="eyebrow">Speaks 9 Indian languages</span>
-        <h2 class="display2">Tap a language. <span class="hl2">Hear what your parent will hear.</span></h2>
+        <div class="sec-head-photo">
+          <div>
+            <span class="eyebrow">Speaks 9 Indian languages</span>
+            <h2 class="display2">Tap a language. <span class="hl2">Hear what your parent will hear.</span></h2>
+          </div>
+          <figure class="sec-photo"><img src="assets/elder-mother.jpg" alt="An elderly Indian woman in a sari, smiling" width="600" height="823" loading="lazy"></figure>
+        </div>
         <div class="lang-grid" id="lang-grid">${langCards()}</div>
         <p class="muted small">Every chart also shows English beside each line, so you can double-check the meaning. Voices come from your phone; if one is missing, install it in your phone's text-to-speech settings.</p>
       </section>

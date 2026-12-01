@@ -18,7 +18,7 @@ A line passes when the medicine name, form, dose at each time of day, food instr
 
 ## Results in one paragraph
 
-Set A, first run: 23 of 24. Set B, first run: 18 of 20. The full prescription produced one empty medicine from a bare "Rx" line. After two code fixes and one deliberate change to an expected value, all 44 lines pass. While writing this report I re-ran the final code and looked at what the parent's chart actually shows, which found two problems the 44 of 44 does not capture (findings F1 and F2 below).
+Set A, first run: 23 of 24. Set B, first run: 18 of 20. The full prescription produced one empty medicine from a bare "Rx" line. After two code fixes and one deliberate change to an expected value, all 44 lines pass. While writing this report I re-ran the final code and looked at what the parent's chart actually shows, which found two problems the 44 of 44 does not capture (findings F1 and F2 below, both fixed on 1 December).
 
 ## Set A: 24 lines covering each rule
 
@@ -102,9 +102,9 @@ I typed a complete prescription with a name and age line, a diagnosis line, a ba
 
 I ran the unchanged `core.js`, `parser.js` and `speech.js` through a JavaScript engine on my laptop, without changing any app file, and printed the decoded fields, the English and Hindi read-backs and the parent chart's as-needed section. All 44 lines matched the "after fixes" column. Looking at the parent's chart, not just the decoded fields, found two real problems.
 
-**F1. As-needed rows always show "1".** In the "ज़रूरत पड़ने पर ही" section of the parent chart, every as-needed medicine shows a count of 1. For B20, "2 tabs Combiflam SOS for pain", the chart shows "1 Combiflam गोली, दर्द होने पर", although the prescription says 2. For A5 and A19, no count was written at all, but the chart still shows 1. The check-screen read-back ("Combiflam · only when needed (pain)") shows no count, so the caregiver never confirms that number. This breaks the promise that DawaiCard never guesses a dose. The voice does not say a count for as-needed medicines, so the voice is not wrong, only the picture. Status: **not fixed yet.** The fix is to keep the count from the line, show it in the read-back, and show no number when none was written. `[ADD REAL: date fixed and re-test result, or "still open".]`
+**F1. As-needed rows always showed "1". Fixed on 1 December.** In the "ज़रूरत पड़ने पर ही" section of the parent chart, every as-needed medicine showed a count of 1. For B20, "2 tabs Combiflam SOS for pain", the chart showed "1 Combiflam गोली, दर्द होने पर", although the prescription says 2. For A5 and A19, no count was written at all, but the chart still showed 1. The check-screen read-back ("Combiflam · only when needed (pain)") showed no count, so the caregiver never confirmed that number. This broke the promise that DawaiCard never guesses a dose. **What changed:** "2 tabs Combiflam SOS" now keeps the count of 2, which is shown with a stepper on the check screen, carried in the share link and spoken by the voice.
 
-**F2. A tapering line is partly misread with no warning.** "Moxicip 1 drop 6 times a day x 1 week then 4 times x 1 week" comes out as 1 drop four times a day for 7 days, with "6 times 1 week" left in the name. No warning appears. The leftover words in the name are the only clue. Status: **not fixed.** Until tapering is supported, caregivers should type each phase as its own line, and the decoder should warn whenever a line contains "then".
+**F2. A tapering line was partly misread with no warning. Fixed on 1 December.** "Moxicip 1 drop 6 times a day x 1 week then 4 times x 1 week" came out as 1 drop four times a day for 7 days, with "6 times 1 week" left in the name. No warning appeared, and the leftover words in the name were the only clue. **What changed:** a tapering "... then ..." line now shows the warning asking to split it into one line per period: "This line changes the dose over time (it says 'then'). DawaiCard shows one schedule per line, so split it into one line for each period." Tapering itself is still not decoded, so each period is typed as its own line and checked like any other.
 
 ### Extra lines I probed while writing this report
 
@@ -128,19 +128,19 @@ These are not part of the 44. I ran them to see how the decoder behaves outside 
 | Tab Glycomet 500 1-0-1 half hour after food | Name "Glycomet 500 half hour" · morning 1, night 1 · after food | Partly: "half hour" stays in the name |
 | Tab Shelcal 500 1 tab 2 pm | Shelcal 500 · afternoon 1 | Right |
 
-The pattern is useful. When the decoder meets something it doesn't know, it usually fails safely: the unknown words stay in the name and, if no timing is left, the card blocks the chart until a person sets one. The dangerous case is F2, where a known word ("4 times") is found inside a line that means something more complicated, and the rest is quietly left in the name.
+The pattern is useful. When the decoder meets something it doesn't know, it usually fails safely: the unknown words stay in the name and, if no timing is left, the card blocks the chart until a person sets one. The dangerous case is F2, where a known word ("4 times") is found inside a line that means something more complicated, and the rest is quietly left in the name. Since the fix on 1 December, a line like this shows a warning.
 
 ## The independent test (next)
 
 What I need: at least 20 lines typed from testers' real prescriptions, by people who have not seen my rules, through the feedback form and live sessions. For each line I will record whether the caregiver confirmed it without any change, what they changed, which rule caused it, and whether anything wrong reached the final chart.
 
-| Measure | Result |
+| Measure | Status on 1 Dec |
 |---|---|
-| Testers, and what they did | `[ADD REAL: number of testers and what they did]` |
-| Real lines typed | `[ADD REAL]` |
-| Lines confirmed with no edits | `[ADD REAL: n of N]` |
-| Lines needing a fix, and why | `[ADD REAL: line, what was wrong, which rule]` |
-| Wrong lines that reached a final chart | `[ADD REAL: target is 0]` |
-| What broke that I did not predict | `[ADD REAL]` |
+| Testers, and what they did | Round 1 opens on 1 Dec. Testers use the live app and the in-app feedback form. |
+| Real lines typed | Not run yet. Counted from the feedback form and the live sessions. |
+| Lines confirmed with no edits | Not run yet. The target is below. |
+| Lines needing a fix, and why | Logged per line once sessions start: the line, what was wrong, which rule. |
+| Wrong lines that reached a final chart | Not run yet. The target is 0. |
+| What broke that I did not predict | Not run yet. |
 
 **Target, and its basis.** At least 85% of real lines confirmed with no edits, and zero wrong lines on a final chart. The basis: Set B, my own messier set, got 18 of 20 (90%) on its first run before fixes. Real lines, typed by a caregiver from a hard-to-read prescription, will be messier than lines I wrote myself, so I set the bar a little below that. With 20 lines each line is worth 5 percentage points, so 85% means no more than 3 lines needing a fix. It is a rough check, not a precise accuracy figure, and I will report the raw count next to the percentage.

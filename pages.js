@@ -63,9 +63,10 @@
     el.innerHTML = DC.ICON.wa + '<span class="sr-only">Chat with us on WhatsApp</span>';
   };
 
-  const pageHero = (icon, eyebrow, title, sub, tone) => `
-    <section class="page-hero tone-${tone || 'teal'} rise">
+  const pageHero = (icon, eyebrow, title, sub, tone, photo) => `
+    <section class="page-hero tone-${tone || 'teal'}${photo ? ' has-photo' : ''} rise">
       <div class="ph-shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+      ${photo ? '<img class="ph-photo" src="' + esc(photo) + '" alt="" aria-hidden="true">' : ''}
       <div class="ph-icon" aria-hidden="true">${icon}</div>
       <span class="eyebrow">${esc(eyebrow)}</span>
       <h1 class="display">${title}</h1>
@@ -86,7 +87,7 @@
     document.title = 'Mission · DawaiCard';
     const c = cfg();
     DC.render(`
-      ${pageHero('🎯', 'Our mission', 'Every parent should be able to follow <span class="hl">their own prescription.</span>', 'In their own language, at their own pace, without waiting for a phone call from their children.', 'saffron')}
+      ${pageHero('🎯', 'Our mission', 'Every parent should be able to follow <span class="hl">their own prescription.</span>', 'In their own language, at their own pace, without waiting for a phone call from their children.', 'saffron', 'assets/elder-mother.jpg')}
       <section class="sec">
         <div class="grid-3">
           <div class="feature rise" style="--d:1"><div class="f-ico">🧓</div><h3>Independence, not another app</h3><p>Parents already know WhatsApp. DawaiCard meets them there, so nothing new has to be learnt at 70.</p></div>
@@ -112,7 +113,7 @@
   DC.viewHow = function () {
     document.title = 'How DawaiCard works';
     DC.render(`
-      ${pageHero('⚙️', 'How it works', 'From doctor\'s shorthand to <span class="hl">a chart your parent can follow.</span>', 'Three steps for you, one tap for your parent. Here is exactly what happens, with no magic.', 'teal')}
+      ${pageHero('⚙️', 'How it works', 'From doctor\'s shorthand to <span class="hl">a chart your parent can follow.</span>', 'Three steps for you, one tap for your parent. Here is exactly what happens, with no magic.', 'teal', 'assets/elders-couple.jpg')}
       <section class="sec">
         <div class="grid-2">
           <div class="feature rise" style="--d:1"><div class="f-num">1</div><h3>Photo or typing, your choice</h3><p>Snap the prescription and it is read on your phone (the photo is never uploaded), or type the lines yourself. Either way, the lines land in one box you can fix.</p></div>
@@ -137,7 +138,7 @@
   DC.viewSafety = function () {
     document.title = 'Safety · DawaiCard';
     DC.render(`
-      ${pageHero('🛡️', 'Our safety promise', 'A medicine chart is only useful <span class="hl">if a family can trust it.</span>', 'These are the rules DawaiCard is built on. They are not settings; they cannot be turned off.', 'green')}
+      ${pageHero('🛡️', 'Our safety promise', 'A medicine chart is only useful <span class="hl">if a family can trust it.</span>', 'These are the rules DawaiCard is built on. They are not settings; they cannot be turned off.', 'green', 'assets/pill-organizer.jpg')}
       <section class="sec">
         <div class="grid-2">
           <div class="feature rise" style="--d:1"><div class="f-ico">📝</div><h3>We only re-format what the doctor wrote</h3><p>DawaiCard never suggests a medicine, a dose, or whether two medicines are safe together.</p></div>
@@ -156,7 +157,7 @@
   DC.viewPrivacy = function () {
     document.title = 'Privacy · DawaiCard';
     DC.render(`
-      ${pageHero('🔒', 'Privacy', 'Your parent\'s medicine list <span class="hl">never reaches our servers.</span>', 'Here is everything DawaiCard stores, where, and why. It fits on one screen.', 'navy')}
+      ${pageHero('🔒', 'Privacy', 'Your parent\'s medicine list <span class="hl">never reaches our servers.</span>', 'Here is everything DawaiCard stores, where, and why. It fits on one screen.', 'navy', 'assets/elder-father.jpg')}
       <section class="sec">
         <div class="grid-2">
           <div class="feature rise" style="--d:1"><div class="f-ico">📱</div><h3>On your phone</h3><p>Charts you make are saved in this browser so you can edit them later. Clearing the browser removes them.</p></div>
@@ -174,7 +175,7 @@
   DC.viewHelp = function () {
     document.title = 'Help · DawaiCard';
     DC.render(`
-      ${pageHero('💬', 'Help', 'Stuck somewhere? <span class="hl">Most answers are here.</span>', 'And if not, a real person is one message away.', 'violet')}
+      ${pageHero('💬', 'Help', 'Stuck somewhere? <span class="hl">Most answers are here.</span>', 'And if not, a real person is one message away.', 'violet', 'assets/elder-smile.jpg')}
       <section class="sec faq2 faq-page">
         ${(DC.FAQ || []).map((q) => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('')}
         <details><summary>How do I install a voice on Android?</summary><p>Settings → System (or Accessibility) → Text-to-speech output → Google → the settings gear → Install voice data → choose the language.</p></details>
